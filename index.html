@@ -10,6 +10,7 @@
       --bg-dark: #0b0816;
       --bg-card: #17112b;
       --bg-card-2: #221842;
+      --bg-slot: #110c24;
       --gold: #ffd166;
       --gold-deep: #9c660c;
       --purple: #9d6bff;
@@ -25,14 +26,18 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 50% 18%, rgba(157, 107, 255, 0.28), transparent 48%),
+        radial-gradient(circle at 50% 15%, rgba(157, 107, 255, 0.28), transparent 48%),
         linear-gradient(180deg, #070510 0%, var(--bg-dark) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding: 24px 14px 56px;
     }
 
     .container {
@@ -45,15 +50,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 26px 18px 28px;
+      padding: 26px 16px 28px;
       box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6);
       text-align: center;
     }
 
-    /* Benvenuti in rilievo sopra il maghetto */
+    /* Scritta "Benvenuti" in rilievo sopra il maghetto */
     .welcome-relief {
       font-family: "Georgia", "Times New Roman", serif;
-      font-size: 2.4rem;
+      font-size: 2.45rem;
       font-weight: 900;
       letter-spacing: 1px;
       color: var(--gold);
@@ -64,11 +69,11 @@
         0 8px 22px rgba(255, 209, 102, 0.35);
     }
 
-    /* Maghetto stile arcano */
+    /* Illustrazione Maghetto Arcano */
     .wizard-box {
       width: 220px;
       height: 220px;
-      margin: 0 auto 22px;
+      margin: 0 auto 20px;
       border-radius: 50%;
       padding: 6px;
       background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.45), rgba(157, 107, 255, 0.2));
@@ -88,6 +93,7 @@
     .scroll-hint {
       color: var(--muted);
       font-size: 0.88rem;
+      line-height: 1.45;
       margin-bottom: 22px;
     }
 
@@ -116,10 +122,10 @@
         0 6px 14px rgba(255, 209, 102, 0.22);
     }
 
-    /* Menu a 3 sezioni: Baida, Weed, Hashi */
+    /* Pannello del menù a 3 sezioni: Baida, Weed, Hashi */
     .menu-panel {
       display: none;
-      margin-top: 18px;
+      margin-top: 20px;
       text-align: left;
       background: #100b21;
       border: 1px solid var(--border);
@@ -131,46 +137,131 @@
       display: block;
     }
 
-    .menu-section {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 8px 4px;
+    .section-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .menu-section:last-child {
-      border-bottom: none;
+    .sec-tab {
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid rgba(157, 107, 255, 0.35);
+      background: var(--bg-card-2);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
     }
 
-    .section-head {
+    .sec-tab.active {
+      background: rgba(255, 209, 102, 0.16);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .section-heading {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+      padding: 0 2px;
     }
 
-    .section-title {
+    .section-heading h2 {
       color: var(--gold);
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.12rem;
     }
 
-    .choose-sec-btn {
-      background: var(--bg-card-2);
+    .section-heading span {
       color: var(--cyan);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      border-radius: 8px;
-      padding: 5px 10px;
       font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
+      font-weight: 600;
     }
 
-    .choose-sec-btn:active {
-      transform: scale(0.96);
+    /* Schede prodotto con foto + descrizione */
+    .products-list {
+      display: grid;
+      gap: 12px;
     }
 
-    .section-desc {
+    .product-card {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(157, 107, 255, 0.32);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .photo-box {
+      width: 100%;
+      height: 165px;
+      background: var(--bg-slot);
+      border-bottom: 1px solid rgba(255, 209, 102, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 12px;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+    }
+
+    .photo-placeholder .cam {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .product-body {
+      padding: 13px;
+    }
+
+    .product-title {
+      color: var(--gold);
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .product-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .select-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffe08a, #e29e21);
+      color: #161024;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #8a5a08;
+    }
+
+    .select-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #8a5a08;
     }
   </style>
 </head>
@@ -180,7 +271,7 @@
       <h1 class="welcome-relief">Benvenuti</h1>
 
       <div class="wizard-box">
-        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maghetto in stile arcano">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maghetto Arcano">
           <defs>
             <radialGradient id="arcaneBg" cx="50%" cy="38%" r="62%">
               <stop offset="0%" stop-color="#3f2878" />
@@ -202,26 +293,11 @@
           </defs>
 
           <rect width="220" height="220" fill="url(#arcaneBg)" />
-
-          <!-- Cerchio runico sullo sfondo -->
           <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255, 209, 102, 0.22)" stroke-width="1.5" stroke-dasharray="6 6" />
 
-          <!-- Stelle -->
           <circle cx="44" cy="54" r="2.5" fill="#ffd166" />
           <circle cx="176" cy="48" r="2.8" fill="#ffd166" />
           <circle cx="180" cy="130" r="2.2" fill="#5eead4" />
           <circle cx="40" cy="136" r="2.2" fill="#9d6bff" />
 
-          <!-- Veste arcana -->
-          <path d="M58 208 C62 158, 82 140, 110 140 C138 140, 158 158, 162 208 Z" fill="url(#arcaneRobe)" stroke="#ffd166" stroke-width="2" />
-          <path d="M92 144 L110 182 L128 144" fill="none" stroke="#ffd166" stroke-width="2.5" />
-
-          <!-- Viso e barba -->
-          <circle cx="110" cy="104" r="25" fill="#f7cfa8" />
-          <path d="M85 109 C85 144, 135 144, 135 109 C126 118, 94 118, 85 109 Z" fill="#ece7f8" />
-          <circle cx="100" cy="102" r="3" fill="#17112b" />
-          <circle cx="120" cy="102" r="3" fill="#17112b" />
-          <path d="M105 110 Q110 115 115 110" fill="none" stroke="#b57c56" stroke-width="2.2" stroke-linecap="round" />
-
-          <!-- Cappello a punta -->
-          <path d="M62 88 L110 18 L158 88 Z" fill="
+          <path d="M58 208 C62 158, 82 140, 110 140 C138 140, 158 158, 162 208 Z" fill="

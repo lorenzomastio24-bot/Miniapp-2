@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuti — Mini App</title>
+  <title>Benvenuti — Maghetto Arcano</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-dark: #0d0a1a;
-      --bg-card: #191330;
-      --bg-card-2: #231a42;
-      --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.18);
+      --bg-dark: #0c0918;
+      --bg-card: #18122e;
+      --bg-card-2: #241a46;
+      --gold: #ffd166;
+      --gold-deep: #b87b14;
       --purple: #9d6bff;
       --cyan: #5eead4;
-      --text: #f6f2ff;
-      --muted: #b7aed4;
-      --border: rgba(245, 196, 81, 0.35);
+      --text: #f7f4ff;
+      --muted: #b8aed6;
+      --border: rgba(255, 209, 102, 0.38);
     }
 
     * {
@@ -28,29 +28,29 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 20% 10%, rgba(157, 107, 255, 0.24), transparent 45%),
-        linear-gradient(180deg, #090712 0%, var(--bg-dark) 100%);
+        radial-gradient(circle at 50% 12%, rgba(157, 107, 255, 0.28), transparent 48%),
+        linear-gradient(180deg, #080611 0%, var(--bg-dark) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 18px 14px 36px;
+      padding: 16px 14px 36px;
     }
 
     .container {
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
     }
 
-    .main-screen {
+    .screen {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px 16px 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      border-radius: 22px;
+      padding: 16px 16px 24px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
       position: relative;
     }
 
-    /* Barra superiore con tre puntini a sinistra */
-    .top-bar {
+    /* Tre puntini in alto a sinistra */
+    .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,312 +58,89 @@
       position: relative;
     }
 
-    .dots-btn {
-      width: 40px;
-      height: 40px;
+    .menu-dots-btn {
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg-card-2);
       color: var(--gold);
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 1.35rem;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.14s ease, background 0.14s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
-    .dots-btn:active {
+    .menu-dots-btn:active {
       transform: scale(0.95);
     }
 
-    .dots-btn.open {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-    }
-
-    .menu-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* Menù a tendina a sinistra con 3 sezioni -> 3 sotto-sezioni ciascuna */
-    .dropdown-menu {
+    /* Tendina del menu */
+    .menu-drawer {
       display: none;
-      background: #120d24;
+      background: #110c23;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 10px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     }
 
-    .dropdown-menu.open {
+    .menu-drawer.open {
       display: block;
     }
 
-    .section-block {
+    .sec-item {
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 6px 2px;
+      padding: 4px 0;
     }
 
-    .section-block:last-child {
+    .sec-item:last-child {
       border-bottom: none;
     }
 
-    .section-trigger {
+    .sec-btn {
       width: 100%;
       background: transparent;
       border: none;
       color: var(--gold);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      padding: 8px 6px;
+      padding: 9px 8px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       cursor: pointer;
       text-align: left;
     }
 
-    .section-trigger .arrow {
-      font-size: 0.8rem;
+    .sec-btn .chev {
       color: var(--cyan);
+      font-size: 0.8rem;
       transition: transform 0.15s ease;
     }
 
-    .section-block.expanded .section-trigger .arrow {
+    .sec-item.open .sec-btn .chev {
       transform: rotate(90deg);
     }
 
-    .subsection-list {
+    .sub-box {
       display: none;
-      padding: 4px 0 8px 10px;
-      gap: 6px;
       flex-direction: column;
+      gap: 6px;
+      padding: 4px 6px 10px 12px;
     }
 
-    .section-block.expanded .subsection-list {
+    .sec-item.open .sub-box {
       display: flex;
     }
 
     .sub-btn {
       width: 100%;
       text-align: left;
-      padding: 8px 10px;
+      padding: 8px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(157, 107, 255, 0.25);
-      background: var(--bg-card-2);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .sub-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-
-    /* Hero Benvenuti */
-    .hero {
-      text-align: center;
-      margin-bottom: 16px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .hero .icon {
-      font-size: 2.2rem;
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .hero h1 {
-      font-family: "Georgia", serif;
-      color: var(--gold);
-      font-size: 1.65rem;
-      margin-bottom: 4px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Filtro rapido */
-    .search-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(157, 107, 255, 0.35);
-      background: #100c20;
-      color: var(--text);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold);
-    }
-
-    /* Voci selezionate */
-    .current-path {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .path-label {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    .count-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .items-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .item-row {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(157, 107, 255, 0.3);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .item-text h3 {
-      font-size: 0.95rem;
-      color: var(--gold);
-      margin-bottom: 2px;
-    }
-
-    .item-text p {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .btn-pick {
-      background: linear-gradient(135deg, #f5c451, #e09f24);
-      color: #161024;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-pick:active {
-      transform: scale(0.96);
-    }
-
-    .empty {
-      text-align: center;
-      padding: 20px;
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <main class="main-screen">
-      <!-- Tre puntini in alto a sinistra -->
-      <div class="top-bar">
-        <button class="dots-btn" id="dots-btn" aria-label="Apri menu">⋮</button>
-        <span class="menu-hint">Tocca ⋮ per aprire il menu</span>
-      </div>
-
-      <!-- Menù a tendina: 3 sezioni -> 3 sotto-sezioni ciascuna -->
-      <nav class="dropdown-menu" id="dropdown-menu"></nav>
-
-      <!-- Schermata principale con Benvenuti -->
-      <div class="hero">
-        <span class="icon">🧙‍♂️</span>
-        <h1>Benvenuti</h1>
-        <p>Apri il menu in alto a sinistra per esplorare le sezioni e le sotto-sezioni</p>
-      </div>
-
-      <input
-        type="text"
-        id="search-input"
-        class="search-input"
-        placeholder="Filtra voci nella sotto-sezione..."
-      />
-
-      <div class="current-path">
-        <span class="path-label" id="path-label">Hash › Classici</span>
-        <span class="count-label" id="count-label">0 voci</span>
-      </div>
-
-      <div class="items-list" id="items-list"></div>
-    </main>
-  </div>
-
-  <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    // 3 Sezioni (Hash, Baida, Weed) -> 3 Sotto-sezioni ciascuna
-    const MENU_DATA = {
-      hash: {
-        title: "Hash",
-        subs: {
-          classici: {
-            title: "Classici",
-            items: [
-              { name: "Hash Classico Base", desc: "Selezione morbida e bilanciata." },
-              { name: "Hash Riserva", desc: "Profilo più intenso e strutturato." },
-              { name: "Hash Tradizionale", desc: "Lavorazione curata e diretta." }
-            ]
-          },
-          scuri: {
-            title: "Scuri",
-            items: [
-              { name: "Hash Bruno", desc: "Tonalità scura con nota calma." },
-              { name: "Hash Nero", desc: "Consistenza densa e decisa." },
-              { name: "Hash Notte", desc: "Selezione scura ad alta intensità." }
-            ]
-          },
-          filtrati: {
-            title: "Filtrati",
-            items: [
-              { name: "Filtrato Leggero", desc: "Prima estrazione pulita." },
-              { name: "Filtrato Medio", desc: "Equilibrio e aroma definito." },
-              { name: "Filtrato Puro", desc: "Selezione fine di fascia alta." }
-            ]
-          }
-        }
-      },
-      baida: {
-        title: "Baida",
-        subs: {
-          chiari: {
-            title: "Chiari",
-            items: [
-              { name: "Baida Chiaro I", desc: "Variante luminosa e fresca." },
-              { name: "Baida Chiaro II", desc: "Profilo delicato e ben bilanciato." },
-              { name: "Baida Luce", desc: "Selezione chiara raffinata." }
-            ]
+      border: 1px solid rgba(157, 107,

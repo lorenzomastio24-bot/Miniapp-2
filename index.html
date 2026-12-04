@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Schermata Principale — Mini App</title>
+  <title>Benvenuti — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -11,6 +11,7 @@
       --bg-card: #191330;
       --bg-card-2: #231a42;
       --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.18);
       --purple: #9d6bff;
       --cyan: #5eead4;
       --text: #f6f2ff;
@@ -39,18 +40,137 @@
       margin: 0 auto;
     }
 
-    /* Schermata principale */
     .main-screen {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px 16px;
+      padding: 18px 16px 22px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      position: relative;
     }
 
+    /* Barra superiore con tre puntini a sinistra */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .dots-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--gold);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .dots-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dots-btn.open {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .menu-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Menù a tendina a sinistra con 3 sezioni -> 3 sotto-sezioni ciascuna */
+    .dropdown-menu {
+      display: none;
+      background: #120d24;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .section-block {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 2px;
+    }
+
+    .section-block:last-child {
+      border-bottom: none;
+    }
+
+    .section-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-size: 0.96rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .section-trigger .arrow {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      transition: transform 0.15s ease;
+    }
+
+    .section-block.expanded .section-trigger .arrow {
+      transform: rotate(90deg);
+    }
+
+    .subsection-list {
+      display: none;
+      padding: 4px 0 8px 10px;
+      gap: 6px;
+      flex-direction: column;
+    }
+
+    .section-block.expanded .subsection-list {
+      display: flex;
+    }
+
+    .sub-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(157, 107, 255, 0.25);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Hero Benvenuti */
     .hero {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -64,7 +184,7 @@
     .hero h1 {
       font-family: "Georgia", serif;
       color: var(--gold);
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       margin-bottom: 4px;
     }
 
@@ -73,39 +193,7 @@
       font-size: 0.88rem;
     }
 
-    /* Menù a tendina */
-    .dropdown-box {
-      margin-bottom: 14px;
-    }
-
-    .dropdown-label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .section-select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .section-select:focus {
-      border-color: var(--gold);
-    }
-
-    /* Filtro rapido opzionale */
+    /* Filtro rapido */
     .search-input {
       width: 100%;
       padding: 10px 12px;
@@ -122,23 +210,25 @@
       border-color: var(--gold);
     }
 
-    /* Voci della sezione scelta */
-    .section-header {
+    /* Voci selezionate */
+    .current-path {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
+      gap: 8px;
     }
 
-    .section-title {
-      font-size: 1.05rem;
+    .path-label {
+      font-size: 0.95rem;
       font-weight: 700;
       color: var(--cyan);
     }
 
-    .count-badge {
+    .count-label {
       font-size: 0.78rem;
       color: var(--muted);
+      white-space: nowrap;
     }
 
     .items-list {
@@ -197,33 +287,32 @@
 <body>
   <div class="container">
     <main class="main-screen">
+      <!-- Tre puntini in alto a sinistra -->
+      <div class="top-bar">
+        <button class="dots-btn" id="dots-btn" aria-label="Apri menu">⋮</button>
+        <span class="menu-hint">Tocca ⋮ per aprire il menu</span>
+      </div>
+
+      <!-- Menù a tendina: 3 sezioni -> 3 sotto-sezioni ciascuna -->
+      <nav class="dropdown-menu" id="dropdown-menu"></nav>
+
+      <!-- Schermata principale con Benvenuti -->
       <div class="hero">
         <span class="icon">🧙‍♂️</span>
-        <h1>Schermata Principale</h1>
-        <p>Apri il menù a tendina per scegliere tra Hash, Baida e Weed</p>
+        <h1>Benvenuti</h1>
+        <p>Apri il menu in alto a sinistra per esplorare le sezioni e le sotto-sezioni</p>
       </div>
 
-      <!-- Menù a tendina con le 3 sezioni -->
-      <div class="dropdown-box">
-        <label for="section-select" class="dropdown-label">Seleziona sezione</label>
-        <select id="section-select" class="section-select">
-          <option value="Hash">Hash</option>
-          <option value="Baida">Baida</option>
-          <option value="Weed">Weed</option>
-        </select>
-      </div>
-
-      <!-- Filtro di ricerca -->
       <input
         type="text"
         id="search-input"
         class="search-input"
-        placeholder="Filtra nella sezione scelta..."
+        placeholder="Filtra voci nella sotto-sezione..."
       />
 
-      <div class="section-header">
-        <span class="section-title" id="current-section-title">Hash</span>
-        <span class="count-badge" id="current-count">0 elementi</span>
+      <div class="current-path">
+        <span class="path-label" id="path-label">Hash › Classici</span>
+        <span class="count-label" id="count-label">0 voci</span>
       </div>
 
       <div class="items-list" id="items-list"></div>
@@ -237,79 +326,44 @@
       tg.expand();
     }
 
-    const DATA = {
-      Hash: [
-        { name: "Hash Classico", desc: "Selezione morbida e bilanciata." },
-        { name: "Hash Scuro", desc: "Profilo più intenso e deciso." },
-        { name: "Hash Filtrato", desc: "Lavorazione fine e pulita." }
-      ],
-      Baida: [
-        { name: "Baida Chiaro", desc: "Variante luminosa dal gusto delicato." },
-        { name: "Baida Morbido", desc: "Consistenza avvolgente e scorrevole." },
-        { name: "Baida Speciale", desc: "Selezione mirata di fascia superiore." }
-      ],
-      Weed: [
-        { name: "Weed Agrumata", desc: "Note fresche e profumo vivace." },
-        { name: "Weed Dolce", desc: "Sfumature morbide e rotonde." },
-        { name: "Weed Terrosa", desc: "Carattere naturale e profondo." }
-      ]
-    };
-
-    const selectEl = document.getElementById("section-select");
-    const searchEl = document.getElementById("search-input");
-    const titleEl = document.getElementById("current-section-title");
-    const countEl = document.getElementById("current-count");
-    const listEl = document.getElementById("items-list");
-
-    function render() {
-      const section = selectEl.value;
-      const query = searchEl.value.trim().toLowerCase();
-
-      titleEl.textContent = section;
-
-      const items = (DATA[section] || []).filter(
-        (item) =>
-          !query ||
-          item.name.toLowerCase().includes(query) ||
-          item.desc.toLowerCase().includes(query)
-      );
-
-      countEl.textContent = `${items.length} ${items.length === 1 ? "elemento" : "elementi"}`;
-      listEl.innerHTML = "";
-
-      if (items.length === 0) {
-        listEl.innerHTML = `<div class="empty">Nessun risultato per questo filtro.</div>`;
-        return;
-      }
-
-      items.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "item-row";
-        row.innerHTML = `
-          <div class="item-text">
-            <h3>${item.name}</h3>
-            <p>${item.desc}</p>
-          </div>
-          <button class="btn-pick">Scegli</button>
-        `;
-
-        row.querySelector(".btn-pick").onclick = () => {
-          const payload = { sezione: section, voce: item.name };
-          if (tg && typeof tg.sendData === "function" && tg.initData) {
-            tg.sendData(JSON.stringify(payload));
-          } else {
-            alert(`Sezione: ${section} — Scelta: ${item.name}`);
+    // 3 Sezioni (Hash, Baida, Weed) -> 3 Sotto-sezioni ciascuna
+    const MENU_DATA = {
+      hash: {
+        title: "Hash",
+        subs: {
+          classici: {
+            title: "Classici",
+            items: [
+              { name: "Hash Classico Base", desc: "Selezione morbida e bilanciata." },
+              { name: "Hash Riserva", desc: "Profilo più intenso e strutturato." },
+              { name: "Hash Tradizionale", desc: "Lavorazione curata e diretta." }
+            ]
+          },
+          scuri: {
+            title: "Scuri",
+            items: [
+              { name: "Hash Bruno", desc: "Tonalità scura con nota calma." },
+              { name: "Hash Nero", desc: "Consistenza densa e decisa." },
+              { name: "Hash Notte", desc: "Selezione scura ad alta intensità." }
+            ]
+          },
+          filtrati: {
+            title: "Filtrati",
+            items: [
+              { name: "Filtrato Leggero", desc: "Prima estrazione pulita." },
+              { name: "Filtrato Medio", desc: "Equilibrio e aroma definito." },
+              { name: "Filtrato Puro", desc: "Selezione fine di fascia alta." }
+            ]
           }
-        };
-
-        listEl.appendChild(row);
-      });
-    }
-
-    selectEl.addEventListener("change", render);
-    searchEl.addEventListener("input", render);
-
-    render();
-  </script>
-</body>
-</html>
+        }
+      },
+      baida: {
+        title: "Baida",
+        subs: {
+          chiari: {
+            title: "Chiari",
+            items: [
+              { name: "Baida Chiaro I", desc: "Variante luminosa e fresca." },
+              { name: "Baida Chiaro II", desc: "Profilo delicato e ben bilanciato." },
+              { name: "Baida Luce", desc: "Selezione chiara raffinata." }
+            ]

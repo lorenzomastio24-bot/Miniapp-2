@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu Hash, Baida & Weed — Telegram Mini App</title>
+  <title>Schermata Principale — Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -11,12 +11,11 @@
       --bg-card: #191330;
       --bg-card-2: #231a42;
       --gold: #f5c451;
-      --gold-soft: rgba(245, 196, 81, 0.18);
       --purple: #9d6bff;
       --cyan: #5eead4;
       --text: #f6f2ff;
       --muted: #b7aed4;
-      --border: rgba(245, 196, 81, 0.32);
+      --border: rgba(245, 196, 81, 0.35);
     }
 
     * {
@@ -28,143 +27,94 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 20% 10%, rgba(157, 107, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 20% 10%, rgba(157, 107, 255, 0.24), transparent 45%),
         linear-gradient(180deg, #090712 0%, var(--bg-dark) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 16px 14px 36px;
+      padding: 18px 14px 36px;
     }
 
     .container {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 16px;
+    /* Schermata principale */
+    .main-screen {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
 
-    header h1 {
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero .icon {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
       font-family: "Georgia", serif;
       color: var(--gold);
       font-size: 1.45rem;
       margin-bottom: 4px;
     }
 
-    header p {
+    .hero p {
       color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    /* LIVELLO 1: 3 Sezioni Principali */
-    .main-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .main-tab {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 8px;
-      color: var(--muted);
-      font-weight: 700;
       font-size: 0.88rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.15s ease;
     }
 
-    .main-tab span.icon {
-      font-size: 1.3rem;
-    }
-
-    .main-tab.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 14px rgba(245, 196, 81, 0.2);
-    }
-
-    /* LIVELLO 2: 3 Sotto-sezioni per ogni sezione principale */
-    .sub-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: rgba(25, 19, 48, 0.7);
-      padding: 6px;
-      border-radius: 12px;
-      border: 1px solid rgba(157, 107, 255, 0.3);
+    /* Menù a tendina */
+    .dropdown-box {
       margin-bottom: 14px;
     }
 
-    .sub-tab {
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 8px 6px;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .sub-tab.active {
-      background: var(--bg-card-2);
-      border-color: var(--purple);
-      color: var(--text);
-    }
-
-    /* BOX FILTRI MIRATI */
-    .filters-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .filters-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .filters-title {
-      font-size: 0.8rem;
+    .dropdown-label {
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--cyan);
-    }
-
-    .reset-btn {
-      background: none;
-      border: none;
       color: var(--gold);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
+    .section-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .section-select:focus {
+      border-color: var(--gold);
+    }
+
+    /* Filtro rapido opzionale */
     .search-input {
       width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
       border: 1px solid rgba(157, 107, 255, 0.35);
       background: #100c20;
       color: var(--text);
-      font-size: 0.85rem;
-      margin-bottom: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
       outline: none;
     }
 
@@ -172,104 +122,73 @@
       border-color: var(--gold);
     }
 
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .filter-select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(157, 107, 255, 0.35);
-      background: #100c20;
-      color: var(--text);
-      font-size: 0.8rem;
-      outline: none;
-    }
-
-    /* RIEPILOGO PERCORSO + CONTEGGIO */
-    .breadcrumb-bar {
+    /* Voci della sezione scelta */
+    .section-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .count-badge {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 10px;
-      padding: 0 4px;
     }
 
-    .breadcrumb-bar strong {
-      color: var(--gold);
-    }
-
-    /* LISTA RISULTATI */
-    .results-grid {
+    .items-list {
       display: grid;
       gap: 10px;
     }
 
-    .item-card {
-      background: var(--bg-card);
+    .item-row {
+      background: var(--bg-card-2);
       border: 1px solid rgba(157, 107, 255, 0.3);
       border-radius: 14px;
-      padding: 13px;
+      padding: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
 
-    .item-info h3 {
+    .item-text h3 {
       font-size: 0.95rem;
       color: var(--gold);
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
-    .item-info p {
-      font-size: 0.8rem;
+    .item-text p {
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 6px;
     }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .tag {
-      font-size: 0.7rem;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--cyan);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-    }
-
-    .select-action {
+    .btn-pick {
       background: linear-gradient(135deg, #f5c451, #e09f24);
       color: #161024;
       border: none;
       border-radius: 10px;
       padding: 8px 12px;
+      font-size: 0.8rem;
       font-weight: 800;
-      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    .select-action:active {
+    .btn-pick:active {
       transform: scale(0.96);
     }
 
-    .empty-state {
+    .empty {
       text-align: center;
-      padding: 28px 16px;
-      background: var(--bg-card);
+      padding: 20px;
       border: 1px dashed var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       color: var(--muted);
       font-size: 0.86rem;
     }
@@ -277,52 +196,120 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>🧭 Menu Hash, Baida & Weed</h1>
-      <p>Seleziona una delle 3 sezioni, scegli la sotto-sezione e affina con i filtri</p>
-    </header>
-
-    <!-- 1. LE 3 SEZIONI PRINCIPALI: Hash, Baida, Weed -->
-    <nav class="main-nav" id="main-nav"></nav>
-
-    <!-- 2. LE 3 SOTTO-SEZIONI DINAMICHE PER CIASCUNA -->
-    <nav class="sub-nav" id="sub-nav"></nav>
-
-    <!-- 3. FILTRI MIRATI -->
-    <section class="filters-box">
-      <div class="filters-header">
-        <span class="filters-title">🎯 Filtri Mirati</span>
-        <button class="reset-btn" id="reset-filters">Azzera filtri</button>
+    <main class="main-screen">
+      <div class="hero">
+        <span class="icon">🧙‍♂️</span>
+        <h1>Schermata Principale</h1>
+        <p>Apri il menù a tendina per scegliere tra Hash, Baida e Weed</p>
       </div>
 
+      <!-- Menù a tendina con le 3 sezioni -->
+      <div class="dropdown-box">
+        <label for="section-select" class="dropdown-label">Seleziona sezione</label>
+        <select id="section-select" class="section-select">
+          <option value="Hash">Hash</option>
+          <option value="Baida">Baida</option>
+          <option value="Weed">Weed</option>
+        </select>
+      </div>
+
+      <!-- Filtro di ricerca -->
       <input
         type="text"
         id="search-input"
         class="search-input"
-        placeholder="Cerca per nome o dettaglio..."
+        placeholder="Filtra nella sezione scelta..."
       />
 
-      <div class="filter-row">
-        <select id="filter-level" class="filter-select">
-          <option value="all">Tutti i livelli</option>
-          <option value="Base">Livello: Base</option>
-          <option value="Intermedio">Livello: Intermedio</option>
-          <option value="Maestro">Livello: Maestro</option>
-        </select>
-
-        <select id="filter-cost" class="filter-select">
-          <option value="all">Qualsiasi costo</option>
-          <option value="low">Costo basso (≤ 15)</option>
-          <option value="mid">Costo medio (16 - 30)</option>
-          <option value="high">Costo alto (> 30)</option>
-        </select>
+      <div class="section-header">
+        <span class="section-title" id="current-section-title">Hash</span>
+        <span class="count-badge" id="current-count">0 elementi</span>
       </div>
-    </section>
 
-    <!-- PERCORSO E CONTEGGIO -->
-    <div class="breadcrumb-bar">
-      <span id="breadcrumb-text">Sezione > Sotto-sezione</span>
-      <span id="results-count">0 scelte</span>
-    </div>
+      <div class="items-list" id="items-list"></div>
+    </main>
+  </div>
 
-    <!-- CONT
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const DATA = {
+      Hash: [
+        { name: "Hash Classico", desc: "Selezione morbida e bilanciata." },
+        { name: "Hash Scuro", desc: "Profilo più intenso e deciso." },
+        { name: "Hash Filtrato", desc: "Lavorazione fine e pulita." }
+      ],
+      Baida: [
+        { name: "Baida Chiaro", desc: "Variante luminosa dal gusto delicato." },
+        { name: "Baida Morbido", desc: "Consistenza avvolgente e scorrevole." },
+        { name: "Baida Speciale", desc: "Selezione mirata di fascia superiore." }
+      ],
+      Weed: [
+        { name: "Weed Agrumata", desc: "Note fresche e profumo vivace." },
+        { name: "Weed Dolce", desc: "Sfumature morbide e rotonde." },
+        { name: "Weed Terrosa", desc: "Carattere naturale e profondo." }
+      ]
+    };
+
+    const selectEl = document.getElementById("section-select");
+    const searchEl = document.getElementById("search-input");
+    const titleEl = document.getElementById("current-section-title");
+    const countEl = document.getElementById("current-count");
+    const listEl = document.getElementById("items-list");
+
+    function render() {
+      const section = selectEl.value;
+      const query = searchEl.value.trim().toLowerCase();
+
+      titleEl.textContent = section;
+
+      const items = (DATA[section] || []).filter(
+        (item) =>
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query)
+      );
+
+      countEl.textContent = `${items.length} ${items.length === 1 ? "elemento" : "elementi"}`;
+      listEl.innerHTML = "";
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="empty">Nessun risultato per questo filtro.</div>`;
+        return;
+      }
+
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div class="item-text">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+          </div>
+          <button class="btn-pick">Scegli</button>
+        `;
+
+        row.querySelector(".btn-pick").onclick = () => {
+          const payload = { sezione: section, voce: item.name };
+          if (tg && typeof tg.sendData === "function" && tg.initData) {
+            tg.sendData(JSON.stringify(payload));
+          } else {
+            alert(`Sezione: ${section} — Scelta: ${item.name}`);
+          }
+        };
+
+        listEl.appendChild(row);
+      });
+    }
+
+    selectEl.addEventListener("change", render);
+    searchEl.addEventListener("input", render);
+
+    render();
+  </script>
+</body>
+</html>

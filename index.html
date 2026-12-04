@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Benvenuti — Maghetto Arcano</title>
+  <title>Benvenuti — Wizard Club Sardinia</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
@@ -68,24 +68,35 @@
     }
 
     .wizard-box {
-      width: 220px;
-      height: 220px;
+      width: 230px;
+      height: 230px;
       margin: 0 auto 20px;
       border-radius: 50%;
-      padding: 6px;
-      background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.45), rgba(157, 107, 255, 0.2));
+      padding: 5px;
+      background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.5), rgba(157, 107, 255, 0.22));
       border: 2px solid var(--border);
       box-shadow:
         0 0 32px rgba(157, 107, 255, 0.35),
-        inset 0 0 20px rgba(0, 0, 0, 0.65);
+        inset 0 0 18px rgba(0, 0, 0, 0.65);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .wizard-box svg {
+    .wizard-box img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       border-radius: 50%;
       display: block;
+    }
+
+    .wizard-fallback {
+      color: var(--muted);
+      font-size: 0.78rem;
+      padding: 12px;
+      line-height: 1.35;
     }
 
     .scroll-hint {
@@ -282,32 +293,17 @@
     <main class="main-page">
       <h1 class="welcome-relief">Benvenuti</h1>
 
-      <div class="wizard-box">
-        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maghetto Arcano">
-          <rect width="220" height="220" fill="#181033" />
-          <circle cx="110" cy="110" r="94" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45" />
-
-          <circle cx="44" cy="54" r="3" fill="#ffd166" />
-          <circle cx="176" cy="48" r="3" fill="#ffd166" />
-          <circle cx="180" cy="130" r="2.5" fill="#5eead4" />
-          <circle cx="40" cy="136" r="2.5" fill="#9d6bff" />
-
-          <path d="M56 212 C62 156, 82 140, 110 140 C138 140, 158 156, 164 212 Z" fill="#3b1d8a" stroke="#ffd166" stroke-width="2.5" />
-          <path d="M90 144 L110 184 L130 144" fill="none" stroke="#ffd166" stroke-width="3" />
-
-          <circle cx="110" cy="105" r="25" fill="#f7cfa8" stroke="#ffd166" stroke-width="1.5" />
-          <path d="M84 110 C84 148, 136 148, 136 110 C125 120, 95 120, 84 110 Z" fill="#f3efff" stroke="#d8cef2" stroke-width="1.5" />
-          <circle cx="100" cy="102" r="3.5" fill="#17112b" />
-          <circle cx="120" cy="102" r="3.5" fill="#17112b" />
-          <path d="M104 111 Q110 116 116 111" fill="none" stroke="#a66c46" stroke-width="2.5" stroke-linecap="round" />
-
-          <path d="M60 88 L110 18 L160 88 Z" fill="#6838e8" stroke="#ffd166" stroke-width="2.5" stroke-linejoin="round" />
-          <ellipse cx="110" cy="88" rx="60" ry="13" fill="#4921ad" stroke="#ffd166" stroke-width="2.5" />
-          <path d="M78 80 Q110 88 142 80" fill="none" stroke="#ffd166" stroke-width="5" />
-
-          <circle cx="152" cy="160" r="16" fill="#5eead4" stroke="#ffd166" stroke-width="2" />
-          <circle cx="147" cy="155" r="5" fill="#ffffff" opacity="0.85" />
-        </svg>
+      <!-- Cambia WIZARD_IMAGE qui sotto se dai un altro nome al file caricato su GitHub -->
+      <div class="wizard-box" id="wizard-box">
+        <img
+          id="wizard-img"
+          src="wizard-club-sardinia.jpg"
+          alt="Wizard Club Sardinia"
+          onerror="this.style.display='none'; document.getElementById('wizard-fallback').style.display='block';"
+        />
+        <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
+          Carica <strong>wizard-club-sardinia.jpg</strong> nella stessa cartella di <code>index.html</code> su GitHub.
+        </div>
       </div>
 
       <p class="scroll-hint">Scorri verso il basso e premi il pulsante giallo per aprire il menù</p>

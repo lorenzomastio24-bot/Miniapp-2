@@ -45,7 +45,6 @@
       margin: 0 auto;
     }
 
-    /* Pagina principale */
     .main-page {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -55,7 +54,6 @@
       text-align: center;
     }
 
-    /* Scritta "Benvenuti" in rilievo sopra il maghetto */
     .welcome-relief {
       font-family: "Georgia", "Times New Roman", serif;
       font-size: 2.45rem;
@@ -69,7 +67,6 @@
         0 8px 22px rgba(255, 209, 102, 0.35);
     }
 
-    /* Illustrazione Maghetto Arcano */
     .wizard-box {
       width: 220px;
       height: 220px;
@@ -81,6 +78,7 @@
       box-shadow:
         0 0 32px rgba(157, 107, 255, 0.35),
         inset 0 0 20px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
 
     .wizard-box svg {
@@ -97,7 +95,6 @@
       margin-bottom: 22px;
     }
 
-    /* Pulsante giallo "il menù" */
     .yellow-menu-btn {
       width: 100%;
       padding: 15px 18px;
@@ -122,7 +119,6 @@
         0 6px 14px rgba(255, 209, 102, 0.22);
     }
 
-    /* Pannello del menù a 3 sezioni: Baida, Weed, Hashi */
     .menu-panel {
       display: none;
       margin-top: 20px;
@@ -182,7 +178,6 @@
       font-weight: 600;
     }
 
-    /* Schede prodotto con foto + descrizione */
     .products-list {
       display: grid;
       gap: 12px;
@@ -243,7 +238,24 @@
       color: var(--muted);
       font-size: 0.85rem;
       line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .product-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 12px;
+    }
+
+    .product-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(94, 234, 212, 0.1);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+      border-radius: 999px;
+      padding: 3px 9px;
     }
 
     .select-btn {
@@ -272,32 +284,187 @@
 
       <div class="wizard-box">
         <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maghetto Arcano">
-          <defs>
-            <radialGradient id="arcaneBg" cx="50%" cy="38%" r="62%">
-              <stop offset="0%" stop-color="#3f2878" />
-              <stop offset="100%" stop-color="#100a22" />
-            </radialGradient>
-            <linearGradient id="arcaneHat" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7c4dff" />
-              <stop offset="100%" stop-color="#271259" />
-            </linearGradient>
-            <linearGradient id="arcaneRobe" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#4e26ad" />
-              <stop offset="100%" stop-color="#1b0e3a" />
-            </linearGradient>
-            <radialGradient id="arcaneOrb" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="45%" stop-color="#5eead4" />
-              <stop offset="100%" stop-color="#3b82f6" />
-            </radialGradient>
-          </defs>
+          <rect width="220" height="220" fill="#181033" />
+          <circle cx="110" cy="110" r="94" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45" />
 
-          <rect width="220" height="220" fill="url(#arcaneBg)" />
-          <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255, 209, 102, 0.22)" stroke-width="1.5" stroke-dasharray="6 6" />
+          <circle cx="44" cy="54" r="3" fill="#ffd166" />
+          <circle cx="176" cy="48" r="3" fill="#ffd166" />
+          <circle cx="180" cy="130" r="2.5" fill="#5eead4" />
+          <circle cx="40" cy="136" r="2.5" fill="#9d6bff" />
 
-          <circle cx="44" cy="54" r="2.5" fill="#ffd166" />
-          <circle cx="176" cy="48" r="2.8" fill="#ffd166" />
-          <circle cx="180" cy="130" r="2.2" fill="#5eead4" />
-          <circle cx="40" cy="136" r="2.2" fill="#9d6bff" />
+          <path d="M56 212 C62 156, 82 140, 110 140 C138 140, 158 156, 164 212 Z" fill="#3b1d8a" stroke="#ffd166" stroke-width="2.5" />
+          <path d="M90 144 L110 184 L130 144" fill="none" stroke="#ffd166" stroke-width="3" />
 
-          <path d="M58 208 C62 158, 82 140, 110 140 C138 140, 158 158, 162 208 Z" fill="
+          <circle cx="110" cy="105" r="25" fill="#f7cfa8" stroke="#ffd166" stroke-width="1.5" />
+          <path d="M84 110 C84 148, 136 148, 136 110 C125 120, 95 120, 84 110 Z" fill="#f3efff" stroke="#d8cef2" stroke-width="1.5" />
+          <circle cx="100" cy="102" r="3.5" fill="#17112b" />
+          <circle cx="120" cy="102" r="3.5" fill="#17112b" />
+          <path d="M104 111 Q110 116 116 111" fill="none" stroke="#a66c46" stroke-width="2.5" stroke-linecap="round" />
+
+          <path d="M60 88 L110 18 L160 88 Z" fill="#6838e8" stroke="#ffd166" stroke-width="2.5" stroke-linejoin="round" />
+          <ellipse cx="110" cy="88" rx="60" ry="13" fill="#4921ad" stroke="#ffd166" stroke-width="2.5" />
+          <path d="M78 80 Q110 88 142 80" fill="none" stroke="#ffd166" stroke-width="5" />
+
+          <circle cx="152" cy="160" r="16" fill="#5eead4" stroke="#ffd166" stroke-width="2" />
+          <circle cx="147" cy="155" r="5" fill="#ffffff" opacity="0.85" />
+        </svg>
+      </div>
+
+      <p class="scroll-hint">Scorri verso il basso e premi il pulsante giallo per aprire il menù</p>
+
+      <button class="yellow-menu-btn" id="open-menu-btn" type="button">
+        il menù
+      </button>
+
+      <section class="menu-panel" id="menu-panel" aria-label="Menù sezioni">
+        <div class="section-tabs" id="section-tabs"></div>
+
+        <div class="section-heading">
+          <h2 id="section-title">Baida</h2>
+          <span id="section-count">1 scheda</span>
+        </div>
+
+        <div class="products-list" id="products-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const STORE_SECTIONS = {
+      Baida: [
+        {
+          title: "Baida — Selezione Top",
+          desc: "Profilo aromatico intenso con note di vernice e rapporto qualità-prezzo al top. Prezzo in privato.",
+          tags: ["Note di vernice", "Top prezzo", "Prezzo in privato"],
+          img: ""
+        }
+      ],
+      Weed: [
+        {
+          title: "Weed — Selezioni USA, Spagna & Canada",
+          desc: "Varietà selezionate dalle provenienze USA, Spagna e Canada. Prezzo in privato.",
+          tags: ["USA • Spagna • Canada", "Prezzo in privato"],
+          img: ""
+        }
+      ],
+      Hashi: [
+        {
+          title: "Hashi — Edizione Curata",
+          desc: "Lavorazione attenta e rifinita nei minimi dettagli. Prezzo in privato.",
+          tags: ["Curato nei minimi dettagli", "Prezzo in privato"],
+          img: ""
+        }
+      ]
+    };
+
+    let currentSection = "Baida";
+
+    const openMenuBtn = document.getElementById("open-menu-btn");
+    const menuPanel = document.getElementById("menu-panel");
+    const sectionTabs = document.getElementById("section-tabs");
+    const sectionTitle = document.getElementById("section-title");
+    const sectionCount = document.getElementById("section-count");
+    const productsList = document.getElementById("products-list");
+
+    openMenuBtn.addEventListener("click", () => {
+      menuPanel.classList.toggle("open");
+      if (menuPanel.classList.contains("open")) {
+        menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    function renderTabs() {
+      sectionTabs.innerHTML = "";
+      Object.keys(STORE_SECTIONS).forEach((secName) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sec-tab ${secName === currentSection ? "active" : ""}`;
+        btn.textContent = secName;
+        btn.onclick = () => {
+          currentSection = secName;
+          renderTabs();
+          renderProducts();
+        };
+        sectionTabs.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const items = STORE_SECTIONS[currentSection] || [];
+      sectionTitle.textContent = currentSection;
+      sectionCount.textContent = `${items.length} ${items.length === 1 ? "scheda" : "schede"}`;
+      productsList.innerHTML = "";
+
+      items.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+
+        const photoBox = document.createElement("div");
+        photoBox.className = "photo-box";
+
+        if (item.img && item.img.trim() !== "") {
+          const imgEl = document.createElement("img");
+          imgEl.src = item.img.trim();
+          imgEl.alt = item.title;
+          imgEl.onerror = () => {
+            photoBox.innerHTML = `
+              <div class="photo-placeholder">
+                <span class="cam">🖼️</span>
+                <span>Foto non trovata: <strong>${item.img}</strong></span>
+              </div>
+            `;
+          };
+          photoBox.appendChild(imgEl);
+        } else {
+          photoBox.innerHTML = `
+            <div class="photo-placeholder">
+              <span class="cam">🖼️</span>
+              <span>Spazio foto pronto per <strong>${item.title}</strong></span>
+            </div>
+          `;
+        }
+
+        const tagsHtml = (item.tags || [])
+          .map((tag) => `<span class="product-tag">${tag}</span>`)
+          .join("");
+
+        const body = document.createElement("div");
+        body.className = "product-body";
+        body.innerHTML = `
+          <h3 class="product-title">${item.title}</h3>
+          <p class="product-desc">${item.desc}</p>
+          <div class="product-tags">${tagsHtml}</div>
+          <button class="select-btn" type="button">Chiedi prezzo in privato</button>
+        `;
+
+        body.querySelector(".select-btn").onclick = () => {
+          const payload = {
+            sezione: currentSection,
+            prodotto: item.title,
+            richiesta: "Prezzo in privato"
+          };
+
+          if (tg && typeof tg.sendData === "function" && tg.initData) {
+            tg.sendData(JSON.stringify(payload));
+          } else {
+            alert(`Richiesta prezzo in privato per: ${item.title} (${currentSection})`);
+          }
+        };
+
+        card.appendChild(photoBox);
+        card.appendChild(body);
+        productsList.appendChild(card);
+      });
+    }
+
+    renderTabs();
+    renderProducts();
+  </script>
+</body>
+</html>

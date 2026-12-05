@@ -201,9 +201,10 @@
       overflow: hidden;
     }
 
-    .photo-box {
+    .media-box {
       width: 100%;
-      height: 165px;
+      min-height: 175px;
+      max-height: 250px;
       background: var(--bg-slot);
       border-bottom: 1px solid rgba(255, 209, 102, 0.18);
       display: flex;
@@ -214,21 +215,24 @@
       overflow: hidden;
     }
 
-    .photo-box img {
+    .media-box img,
+    .media-box video {
       width: 100%;
       height: 100%;
+      max-height: 250px;
       object-fit: cover;
       display: block;
     }
 
-    .photo-placeholder {
+    .media-placeholder {
       text-align: center;
-      padding: 12px;
+      padding: 16px 12px;
       color: var(--muted);
       font-size: 0.82rem;
+      line-height: 1.4;
     }
 
-    .photo-placeholder .cam {
+    .media-placeholder .cam {
       font-size: 1.6rem;
       display: block;
       margin-bottom: 4px;
@@ -242,31 +246,14 @@
       color: var(--gold);
       font-size: 1rem;
       font-weight: 800;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .product-desc {
-      color: var(--muted);
-      font-size: 0.85rem;
-      line-height: 1.45;
-      margin-bottom: 8px;
-    }
-
-    .product-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.5;
       margin-bottom: 12px;
-    }
-
-    .product-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(94, 234, 212, 0.1);
-      border: 1px solid rgba(94, 234, 212, 0.28);
-      border-radius: 999px;
-      padding: 3px 9px;
     }
 
     .select-btn {
@@ -293,13 +280,11 @@
     <main class="main-page">
       <h1 class="welcome-relief">Benvenuti</h1>
 
-      <!-- Cambia WIZARD_IMAGE qui sotto se dai un altro nome al file caricato su GitHub -->
       <div class="wizard-box" id="wizard-box">
         <img
           id="wizard-img"
           src="wizard-club-sardinia.jpg"
           alt="Wizard Club Sardinia"
-          onerror="this.style.display='none'; document.getElementById('wizard-fallback').style.display='block';"
         />
         <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
           Carica <strong>wizard-club-sardinia.jpg</strong> nella stessa cartella di <code>index.html</code> su GitHub.
@@ -316,8 +301,8 @@
         <div class="section-tabs" id="section-tabs"></div>
 
         <div class="section-heading">
-          <h2 id="section-title">Baida</h2>
-          <span id="section-count">1 scheda</span>
+          <h2 id="section-title">BAIDA</h2>
+          <span id="section-count">5 schede</span>
         </div>
 
         <div class="products-list" id="products-list"></div>
@@ -326,141 +311,239 @@
   </div>
 
   <script>
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const STORE_SECTIONS = {
-      Baida: [
-        {
-          title: "Baida — Selezione Top",
-          desc: "Profilo aromatico intenso con note di vernice e rapporto qualità-prezzo al top. Prezzo in privato.",
-          tags: ["Note di vernice", "Top prezzo", "Prezzo in privato"],
-          img: ""
-        }
-      ],
-      Weed: [
-        {
-          title: "Weed — Selezioni USA, Spagna & Canada",
-          desc: "Varietà selezionate dalle provenienze USA, Spagna e Canada. Prezzo in privato.",
-          tags: ["USA • Spagna • Canada", "Prezzo in privato"],
-          img: ""
-        }
-      ],
-      Hashi: [
-        {
-          title: "Hashi — Edizione Curata",
-          desc: "Lavorazione attenta e rifinita nei minimi dettagli. Prezzo in privato.",
-          tags: ["Curato nei minimi dettagli", "Prezzo in privato"],
-          img: ""
-        }
-      ]
-    };
-
-    let currentSection = "Baida";
-
-    const openMenuBtn = document.getElementById("open-menu-btn");
-    const menuPanel = document.getElementById("menu-panel");
-    const sectionTabs = document.getElementById("section-tabs");
-    const sectionTitle = document.getElementById("section-title");
-    const sectionCount = document.getElementById("section-count");
-    const productsList = document.getElementById("products-list");
-
-    openMenuBtn.addEventListener("click", () => {
-      menuPanel.classList.toggle("open");
-      if (menuPanel.classList.contains("open")) {
-        menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    (function () {
+      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+        } catch (_) {}
       }
-    });
 
-    function renderTabs() {
-      sectionTabs.innerHTML = "";
-      Object.keys(STORE_SECTIONS).forEach((secName) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `sec-tab ${secName === currentSection ? "active" : ""}`;
-        btn.textContent = secName;
-        btn.onclick = () => {
-          currentSection = secName;
-          renderTabs();
-          renderProducts();
-        };
-        sectionTabs.appendChild(btn);
-      });
-    }
+      // Inserisci in "media" il nome file di un'immagine (es. "sud-america.jpg") o di un video (es. "sud-america.mp4")
+      const STORE_SECTIONS = {
+        BAIDA: [
+          {
+            title: "BAIDA",
+            desc: "odore di vernice e top prezzo. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Sud America",
+            desc: "Selezione Sud America. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Messico",
+            desc: "Selezione Messico. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Colombia",
+            desc: "Selezione Colombia. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Bolivia",
+            desc: "Selezione Bolivia. Prezzo in privato",
+            media: ""
+          }
+        ],
+        WID: [
+          {
+            title: "WID",
+            desc: "usa e spagna e Canada. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "USA",
+            desc: "Selezione USA. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Spagna",
+            desc: "Selezione Spagna. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Canada",
+            desc: "Selezione Canada. Prezzo in privato",
+            media: ""
+          }
+        ],
+        ASH: [
+          {
+            title: "ASH",
+            desc: "curato nei minimi dettagli. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Marocco",
+            desc: "Selezione Marocco. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "India",
+            desc: "Selezione India. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "Olanda",
+            desc: "Selezione Olanda. Prezzo in privato",
+            media: ""
+          },
+          {
+            title: "California",
+            desc: "Selezione California. Prezzo in privato",
+            media: ""
+          }
+        ]
+      };
 
-    function renderProducts() {
-      const items = STORE_SECTIONS[currentSection] || [];
-      sectionTitle.textContent = currentSection;
-      sectionCount.textContent = `${items.length} ${items.length === 1 ? "scheda" : "schede"}`;
-      productsList.innerHTML = "";
+      let currentSection = "BAIDA";
 
-      items.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "product-card";
+      const wizardImg = document.getElementById("wizard-img");
+      const wizardFallback = document.getElementById("wizard-fallback");
+      const openMenuBtn = document.getElementById("open-menu-btn");
+      const menuPanel = document.getElementById("menu-panel");
+      const sectionTabs = document.getElementById("section-tabs");
+      const sectionTitle = document.getElementById("section-title");
+      const sectionCount = document.getElementById("section-count");
+      const productsList = document.getElementById("products-list");
 
-        const photoBox = document.createElement("div");
-        photoBox.className = "photo-box";
+      if (wizardImg && wizardFallback) {
+        wizardImg.addEventListener("error", () => {
+          wizardImg.style.display = "none";
+          wizardFallback.style.display = "block";
+        });
+      }
 
-        if (item.img && item.img.trim() !== "") {
-          const imgEl = document.createElement("img");
-          imgEl.src = item.img.trim();
-          imgEl.alt = item.title;
-          imgEl.onerror = () => {
-            photoBox.innerHTML = `
-              <div class="photo-placeholder">
-                <span class="cam">🖼️</span>
-                <span>Foto non trovata: <strong>${item.img}</strong></span>
-              </div>
-            `;
-          };
-          photoBox.appendChild(imgEl);
-        } else {
-          photoBox.innerHTML = `
-            <div class="photo-placeholder">
-              <span class="cam">🖼️</span>
-              <span>Spazio foto pronto per <strong>${item.title}</strong></span>
+      if (openMenuBtn && menuPanel) {
+        openMenuBtn.addEventListener("click", () => {
+          menuPanel.classList.toggle("open");
+          if (menuPanel.classList.contains("open")) {
+            menuPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      }
+
+      function isVideoFile(path) {
+        return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(path.trim());
+      }
+
+      function renderMedia(container, item) {
+        const src = (item.media || "").trim();
+        container.innerHTML = "";
+
+        if (!src) {
+          container.innerHTML = `
+            <div class="media-placeholder">
+              <span class="cam">🎬 / 🖼️</span>
+              <span>Spazio foto o video pronto per <strong>${item.title}</strong></span>
             </div>
           `;
+          return;
         }
 
-        const tagsHtml = (item.tags || [])
-          .map((tag) => `<span class="product-tag">${tag}</span>`)
-          .join("");
+        if (isVideoFile(src)) {
+          const videoEl = document.createElement("video");
+          videoEl.src = src;
+          videoEl.controls = true;
+          videoEl.playsInline = true;
+          videoEl.preload = "metadata";
+          videoEl.muted = true;
+          videoEl.loop = true;
 
-        const body = document.createElement("div");
-        body.className = "product-body";
-        body.innerHTML = `
-          <h3 class="product-title">${item.title}</h3>
-          <p class="product-desc">${item.desc}</p>
-          <div class="product-tags">${tagsHtml}</div>
-          <button class="select-btn" type="button">Chiedi prezzo in privato</button>
-        `;
+          videoEl.addEventListener("error", () => {
+            container.innerHTML = `
+              <div class="media-placeholder">
+                <span class="cam">🎬</span>
+                <span>Video non trovato: <strong>${src}</strong></span>
+              </div>
+            `;
+          });
 
-        body.querySelector(".select-btn").onclick = () => {
-          const payload = {
-            sezione: currentSection,
-            prodotto: item.title,
-            richiesta: "Prezzo in privato"
-          };
+          container.appendChild(videoEl);
+        } else {
+          const imgEl = document.createElement("img");
+          imgEl.src = src;
+          imgEl.alt = item.title;
 
-          if (tg && typeof tg.sendData === "function" && tg.initData) {
-            tg.sendData(JSON.stringify(payload));
-          } else {
-            alert(`Richiesta prezzo in privato per: ${item.title} (${currentSection})`);
-          }
-        };
+          imgEl.addEventListener("error", () => {
+            container.innerHTML = `
+              <div class="media-placeholder">
+                <span class="cam">🖼️</span>
+                <span>Foto non trovata: <strong>${src}</strong></span>
+              </div>
+            `;
+          });
 
-        card.appendChild(photoBox);
-        card.appendChild(body);
-        productsList.appendChild(card);
-      });
-    }
+          container.appendChild(imgEl);
+        }
+      }
 
-    renderTabs();
-    renderProducts();
+      function renderTabs() {
+        sectionTabs.innerHTML = "";
+        Object.keys(STORE_SECTIONS).forEach((secName) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `sec-tab ${secName === currentSection ? "active" : ""}`;
+          btn.textContent = secName;
+          btn.addEventListener("click", () => {
+            currentSection = secName;
+            renderTabs();
+            renderProducts();
+          });
+          sectionTabs.appendChild(btn);
+        });
+      }
+
+      function renderProducts() {
+        const items = STORE_SECTIONS[currentSection] || [];
+        sectionTitle.textContent = currentSection;
+        sectionCount.textContent = `${items.length} ${items.length === 1 ? "scheda" : "schede"}`;
+        productsList.innerHTML = "";
+
+        items.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "product-card";
+
+          const mediaBox = document.createElement("div");
+          mediaBox.className = "media-box";
+          renderMedia(mediaBox, item);
+
+          const body = document.createElement("div");
+          body.className = "product-body";
+          body.innerHTML = `
+            <h3 class="product-title">${item.title}</h3>
+            <p class="product-desc">${item.desc}</p>
+            <button class="select-btn" type="button">Chiedi prezzo in privato</button>
+          `;
+
+          const selectBtn = body.querySelector(".select-btn");
+          selectBtn.addEventListener("click", () => {
+            const payload = {
+              sezione: currentSection,
+              scheda: item.title,
+              descrizione: item.desc
+            };
+
+            if (tg && typeof tg.sendData === "function" && tg.initData) {
+              tg.sendData(JSON.stringify(payload));
+            } else {
+              alert(`${currentSection} — ${item.title}: ${item.desc}`);
+            }
+          });
+
+          card.appendChild(mediaBox);
+          card.appendChild(body);
+          productsList.appendChild(card);
+        });
+      }
+
+      renderTabs();
+      renderProducts();
+    })();
   </script>
 </body>
 </html>

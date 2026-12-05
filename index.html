@@ -47,7 +47,7 @@
       overflow-x: hidden;
     }
 
-    /* Neve che scende */
+    /* Neve che cade sopra il volo */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -93,13 +93,12 @@
       }
     }
 
-    /* Babbo Natale con slitta e renne che vola sullo sfondo */
+    /* Babbo Natale, slitta e renne su tutto lo schermo sotto la neve */
     .santa-sky {
       position: fixed;
-      top: 14px;
-      left: 0;
+      inset: 0;
       width: 100%;
-      height: 68px;
+      height: 100%;
       pointer-events: none;
       z-index: 4;
       overflow: hidden;
@@ -107,24 +106,24 @@
 
     .sleigh-rig {
       position: absolute;
-      top: 4px;
-      left: -250px;
+      top: 0;
+      left: -260px;
       display: flex;
       align-items: center;
       gap: 6px;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
-      animation: flySanta 18s linear infinite;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+      animation: flySantaFullScreen 16s ease-in-out infinite;
     }
 
     .reindeer-group {
       display: flex;
       align-items: center;
       gap: 4px;
-      animation: reindeerGallop 0.9s ease-in-out infinite alternate;
+      animation: reindeerGallop 0.85s ease-in-out infinite alternate;
     }
 
     .reindeer {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       line-height: 1;
     }
 
@@ -147,31 +146,37 @@
     .rein-line {
       width: 14px;
       height: 1.5px;
-      background: rgba(255, 224, 130, 0.75);
+      background: rgba(255, 224, 130, 0.78);
     }
 
     .sleigh-santa {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       line-height: 1;
       transform: scaleX(-1);
     }
 
-    @keyframes flySanta {
+    @keyframes flySantaFullScreen {
       0% {
-        transform: translate3d(0, 4px, 0);
+        transform: translate3d(0, 12vh, 0) rotate(-3deg);
         opacity: 0;
       }
-      8% {
+      10% {
         opacity: 1;
       }
-      50% {
-        transform: translate3d(62vw, -4px, 0);
+      28% {
+        transform: translate3d(38vw, 34vh, 0) rotate(2deg);
       }
-      92% {
+      50% {
+        transform: translate3d(72vw, 22vh, 0) rotate(-4deg);
+      }
+      72% {
+        transform: translate3d(105vw, 56vh, 0) rotate(3deg);
+      }
+      90% {
         opacity: 1;
       }
       100% {
-        transform: translate3d(135vw, 6px, 0);
+        transform: translate3d(135vw, 76vh, 0) rotate(-2deg);
         opacity: 0;
       }
     }
@@ -181,7 +186,7 @@
         transform: translateY(0px) rotate(-2deg);
       }
       100% {
-        transform: translateY(-3px) rotate(2deg);
+        transform: translateY(-4px) rotate(2deg);
       }
     }
 

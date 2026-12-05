@@ -81,8 +81,8 @@
 
     .wizard-stage {
       position: relative;
-      width: 242px;
-      height: 242px;
+      width: 248px;
+      height: 248px;
       margin: 0 auto 20px;
       display: flex;
       align-items: center;
@@ -111,8 +111,8 @@
     .wizard-box {
       position: relative;
       z-index: 2;
-      width: 222px;
-      height: 222px;
+      width: 228px;
+      height: 228px;
       border-radius: 50%;
       padding: 5px;
       background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.55), rgba(157, 107, 255, 0.25));
@@ -124,16 +124,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both, floatWizard 4.2s ease-in-out 1s infinite;
+      animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .wizard-box video,
     .wizard-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
       display: block;
-      animation: kenBurnsZoom 6s ease-in-out infinite alternate;
     }
 
     @keyframes introEntrance {
@@ -144,24 +144,6 @@
       100% {
         opacity: 1;
         transform: scale(1) rotate(0deg);
-      }
-    }
-
-    @keyframes floatWizard {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-6px);
-      }
-    }
-
-    @keyframes kenBurnsZoom {
-      0% {
-        transform: scale(1);
-      }
-      100% {
-        transform: scale(1.06);
       }
     }
 
@@ -377,13 +359,17 @@
         <div class="arcane-ring"></div>
         <div class="arcane-glow"></div>
         <div class="wizard-box" id="wizard-box">
-          <img
-            id="wizard-img"
-            src="Screenshot_2026-12-05-11-15-13-07_1c337646f29875672b5a61192b9010f9.jpg"
-            alt="Wizard Club Sardinia"
-          />
+          <video
+            id="wizard-video"
+            src="video_1.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          ></video>
           <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
-            Controlla il nome del file immagine nella cartella principale su GitHub.
+            Carica <strong>video_1.mp4</strong> nella cartella principale di <code>Miniapp-2</code> su GitHub.
           </div>
         </div>
       </div>
@@ -498,7 +484,7 @@
 
       let currentSection = "BAIDA";
 
-      const wizardImg = document.getElementById("wizard-img");
+      const wizardVideo = document.getElementById("wizard-video");
       const wizardFallback = document.getElementById("wizard-fallback");
       const openMenuBtn = document.getElementById("open-menu-btn");
       const menuPanel = document.getElementById("menu-panel");
@@ -507,11 +493,20 @@
       const sectionCount = document.getElementById("section-count");
       const productsList = document.getElementById("products-list");
 
-      if (wizardImg && wizardFallback) {
-        wizardImg.addEventListener("error", () => {
-          wizardImg.style.display = "none";
-          wizardFallback.style.display = "block";
-        });
+      if (wizardVideo) {
+        const tryPlay = () => {
+          wizardVideo.muted = true;
+          wizardVideo.play().catch(() => {});
+        };
+        tryPlay();
+        document.addEventListener("touchstart", tryPlay, { once: true });
+
+        if (wizardFallback) {
+          wizardVideo.addEventListener("error", () => {
+            wizardVideo.style.display = "none";
+            wizardFallback.style.display = "block";
+          });
+        }
       }
 
       if (openMenuBtn && menuPanel) {

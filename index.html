@@ -9,18 +9,17 @@
     :root {
       --green-deep: #072617;
       --green-mid: #0e472b;
-      --green-bright: #176940;
-      --card-top: #103b25;
-      --card-bottom: #081e13;
-      --card-inner: #0d2e1d;
-      --slot-bg: #071910;
+      --card-top: rgba(16, 59, 37, 0.78);
+      --card-bottom: rgba(8, 30, 19, 0.84);
+      --card-inner: rgba(13, 46, 29, 0.88);
+      --slot-bg: rgba(7, 25, 16, 0.82);
       --gold: #ffd166;
       --gold-bright: #fff0a8;
       --gold-deep: #9c660c;
       --xmas-red: #e63946;
       --text: #f9fffb;
-      --muted: #cbead8;
-      --border: rgba(255, 224, 130, 0.55);
+      --muted: #d6f0e1;
+      --border: rgba(255, 224, 130, 0.58);
     }
 
     * {
@@ -35,11 +34,7 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 50% 6%, rgba(255, 232, 140, 0.25), transparent 42%),
-        radial-gradient(circle at 15% 25%, rgba(46, 204, 113, 0.25), transparent 48%),
-        radial-gradient(circle at 88% 72%, rgba(230, 57, 70, 0.18), transparent 46%),
-        linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
+      background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
       color: var(--text);
       min-height: 100vh;
       padding: 24px 14px 64px;
@@ -47,7 +42,34 @@
       overflow-x: hidden;
     }
 
-    /* Neve che cade sopra il volo */
+    /* Video natalizio a schermo intero sullo sfondo */
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.72) saturate(1.12);
+    }
+
+    .bg-video-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 8%, rgba(255, 224, 130, 0.14), transparent 46%),
+        linear-gradient(180deg, rgba(7, 38, 23, 0.42) 0%, rgba(5, 22, 14, 0.62) 100%);
+    }
+
+    /* Neve che cade */
     .snow-layer {
       position: fixed;
       inset: 0;
@@ -93,104 +115,7 @@
       }
     }
 
-    /* Babbo Natale, slitta e renne su tutto lo schermo sotto la neve */
-    .santa-sky {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 4;
-      overflow: hidden;
-    }
-
-    .sleigh-rig {
-      position: absolute;
-      top: 0;
-      left: -260px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
-      animation: flySantaFullScreen 16s ease-in-out infinite;
-    }
-
-    .reindeer-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      animation: reindeerGallop 0.85s ease-in-out infinite alternate;
-    }
-
-    .reindeer {
-      font-size: 1.35rem;
-      line-height: 1;
-    }
-
-    .reindeer-lead {
-      position: relative;
-    }
-
-    .reindeer-lead::after {
-      content: "";
-      position: absolute;
-      right: 1px;
-      top: 7px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ff3b30;
-      box-shadow: 0 0 8px #ff3b30, 0 0 14px #ff6b6b;
-    }
-
-    .rein-line {
-      width: 14px;
-      height: 1.5px;
-      background: rgba(255, 224, 130, 0.78);
-    }
-
-    .sleigh-santa {
-      font-size: 1.65rem;
-      line-height: 1;
-      transform: scaleX(-1);
-    }
-
-    @keyframes flySantaFullScreen {
-      0% {
-        transform: translate3d(0, 12vh, 0) rotate(-3deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      28% {
-        transform: translate3d(38vw, 34vh, 0) rotate(2deg);
-      }
-      50% {
-        transform: translate3d(72vw, 22vh, 0) rotate(-4deg);
-      }
-      72% {
-        transform: translate3d(105vw, 56vh, 0) rotate(3deg);
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(135vw, 76vh, 0) rotate(-2deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes reindeerGallop {
-      0% {
-        transform: translateY(0px) rotate(-2deg);
-      }
-      100% {
-        transform: translateY(-4px) rotate(2deg);
-      }
-    }
-
-    /* Albero di Natale illuminato in basso a destra */
+    /* Albero di Natale geometrico illuminato in basso a destra */
     .xmas-tree-corner {
       position: fixed;
       right: 10px;
@@ -207,12 +132,13 @@
     }
 
     .tree-star {
-      font-size: 1.15rem;
-      line-height: 1;
-      margin-bottom: -4px;
+      width: 14px;
+      height: 14px;
+      background: var(--gold-bright);
+      clip-path: polygon(50% 0%, 62% 36%, 100% 38%, 69% 60%, 80% 98%, 50% 75%, 20% 98%, 31% 60%, 0% 38%, 38% 36%);
+      box-shadow: 0 0 12px #ffd166;
+      margin-bottom: 2px;
       z-index: 3;
-      color: var(--gold-bright);
-      text-shadow: 0 0 12px #ffd166, 0 0 22px #ffae00;
       animation: starPulse 1.6s ease-in-out infinite alternate;
     }
 
@@ -292,8 +218,10 @@
     .main-page {
       position: relative;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 240, 168, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(255, 240, 168, 0.14), transparent 55%),
         linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1.5px solid var(--border);
       border-radius: 26px;
       padding: 28px 16px 32px;
@@ -514,7 +442,7 @@
       display: none;
       margin-top: 20px;
       text-align: left;
-      background: rgba(6, 28, 17, 0.94);
+      background: rgba(6, 28, 17, 0.9);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -577,7 +505,7 @@
     }
 
     .product-card {
-      background: linear-gradient(180deg, #13422b 0%, #0b291a 100%);
+      background: linear-gradient(180deg, rgba(19, 66, 43, 0.92) 0%, rgba(11, 41, 26, 0.95) 100%);
       border: 1px solid rgba(255, 224, 130, 0.34);
       border-radius: 16px;
       overflow: hidden;
@@ -615,10 +543,15 @@
       line-height: 1.4;
     }
 
-    .media-placeholder .cam {
-      font-size: 1.6rem;
-      display: block;
-      margin-bottom: 4px;
+    .media-placeholder .slot-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 130, 0.35);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
     .product-body {
@@ -659,18 +592,21 @@
   </style>
 </head>
 <body>
-  <div class="santa-sky" aria-hidden="true">
-    <div class="sleigh-rig">
-      <div class="reindeer-group">
-        <span class="reindeer reindeer-lead">🦌</span>
-        <span class="rein-line"></span>
-        <span class="reindeer">🦌</span>
-        <span class="rein-line"></span>
-        <span class="reindeer">🦌</span>
-      </div>
-      <span class="sleigh-santa">🛷🎅</span>
-    </div>
+  <div class="bg-video-wrap" aria-hidden="true">
+    <video
+      id="bg-xmas-video"
+      class="bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+    >
+      <source src="kling_20261205_VIDEO_6usa_il_ma_5432_0.mp4" type="video/mp4" />
+      <source src="sfondo_natale.mp4" type="video/mp4" />
+    </video>
   </div>
+  <div class="bg-video-scrim" aria-hidden="true"></div>
 
   <div class="snow-layer" aria-hidden="true">
     <span class="snowflake s1"></span>
@@ -686,7 +622,7 @@
   </div>
 
   <div class="xmas-tree-corner" aria-hidden="true">
-    <span class="tree-star">★</span>
+    <span class="tree-star"></span>
     <div class="tree-tier t1">
       <span class="tree-light l1"></span>
       <span class="tree-light l2"></span>
@@ -852,6 +788,7 @@
 
       const wizardBox = document.getElementById("wizard-box");
       const wizardVideo = document.getElementById("wizard-video");
+      const bgXmasVideo = document.getElementById("bg-xmas-video");
       const wizardFallback = document.getElementById("wizard-fallback");
       const openMenuBtn = document.getElementById("open-menu-btn");
       const menuPanel = document.getElementById("menu-panel");
@@ -860,27 +797,33 @@
       const sectionCount = document.getElementById("section-count");
       const productsList = document.getElementById("products-list");
 
-      if (wizardVideo) {
-        const tryPlay = () => {
-          wizardVideo.muted = true;
-          wizardVideo.play().catch(() => {});
-        };
-        tryPlay();
-        window.addEventListener("load", tryPlay);
-        document.addEventListener("touchstart", tryPlay, { passive: true });
+      function playAllVideos() {
+        [wizardVideo, bgXmasVideo].forEach((vid) => {
+          if (!vid) return;
+          vid.muted = true;
+          vid.play().catch(() => {});
+        });
+      }
+
+      if (wizardVideo || bgXmasVideo) {
+        playAllVideos();
+        window.addEventListener("load", playAllVideos);
+        document.addEventListener("touchstart", playAllVideos, { passive: true });
         if (wizardBox) {
-          wizardBox.addEventListener("click", tryPlay);
+          wizardBox.addEventListener("click", playAllVideos);
         }
 
-        const sources = Array.from(wizardVideo.querySelectorAll("source"));
-        const lastSource = sources[sources.length - 1];
-        if (lastSource) {
-          lastSource.addEventListener("error", () => {
-            if (wizardVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || wizardVideo.error) {
-              wizardVideo.style.display = "none";
-              if (wizardFallback) wizardFallback.style.display = "block";
-            }
-          });
+        if (wizardVideo) {
+          const sources = Array.from(wizardVideo.querySelectorAll("source"));
+          const lastSource = sources[sources.length - 1];
+          if (lastSource) {
+            lastSource.addEventListener("error", () => {
+              if (wizardVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || wizardVideo.error) {
+                wizardVideo.style.display = "none";
+                if (wizardFallback) wizardFallback.style.display = "block";
+              }
+            });
+          }
         }
       }
 
@@ -904,7 +847,7 @@
         if (!src) {
           container.innerHTML = `
             <div class="media-placeholder">
-              <span class="cam">🎬 / 🖼️</span>
+              <span class="slot-tag">MEDIA</span>
               <span>Spazio foto o video pronto per <strong>${item.title}</strong></span>
             </div>
           `;
@@ -923,7 +866,7 @@
           videoEl.addEventListener("error", () => {
             container.innerHTML = `
               <div class="media-placeholder">
-                <span class="cam">🎬</span>
+                <span class="slot-tag">VIDEO</span>
                 <span>Video non trovato: <strong>${src}</strong></span>
               </div>
             `;
@@ -938,7 +881,7 @@
           imgEl.addEventListener("error", () => {
             container.innerHTML = `
               <div class="media-placeholder">
-                <span class="cam">🖼️</span>
+                <span class="slot-tag">FOTO</span>
                 <span>Foto non trovata: <strong>${src}</strong></span>
               </div>
             `;

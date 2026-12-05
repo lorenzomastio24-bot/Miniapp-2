@@ -65,23 +65,71 @@
         0 2px 0 var(--gold-deep),
         0 5px 0 #4d2e00,
         0 8px 22px rgba(255, 209, 102, 0.35);
+      animation: welcomePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes welcomePop {
+      0% {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cornice animata di benvenuto per l'immagine */
+    .wizard-stage {
+      position: relative;
+      width: 242px;
+      height: 242px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arcane-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 209, 102, 0.55);
+      box-shadow: 0 0 24px rgba(157, 107, 255, 0.35);
+      animation: spinRing 16s linear infinite;
+      pointer-events: none;
+    }
+
+    .arcane-glow {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.24), rgba(157, 107, 255, 0.14), transparent 72%);
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      pointer-events: none;
     }
 
     .wizard-box {
-      width: 230px;
-      height: 230px;
-      margin: 0 auto 20px;
+      position: relative;
+      z-index: 2;
+      width: 222px;
+      height: 222px;
       border-radius: 50%;
       padding: 5px;
-      background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.5), rgba(157, 107, 255, 0.22));
+      background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.55), rgba(157, 107, 255, 0.25));
       border: 2px solid var(--border);
       box-shadow:
-        0 0 32px rgba(157, 107, 255, 0.35),
+        0 0 32px rgba(157, 107, 255, 0.4),
         inset 0 0 18px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both, floatWizard 4.2s ease-in-out 1s infinite;
+    }
+
+    .wizard-box.replay {
+      animation: introEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) both, floatWizard 4.2s ease-in-out 0.95s infinite;
     }
 
     .wizard-box img {
@@ -90,6 +138,56 @@
       object-fit: cover;
       border-radius: 50%;
       display: block;
+      animation: kenBurnsZoom 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes introEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.76) rotate(-6deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes floatWizard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes kenBurnsZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.07);
+      }
+    }
+
+    @keyframes spinRing {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(0.97);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
     }
 
     .wizard-fallback {
@@ -97,6 +195,22 @@
       font-size: 0.78rem;
       padding: 12px;
       line-height: 1.35;
+    }
+
+    .replay-anim-btn {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .replay-anim-btn:active {
+      transform: scale(0.96);
     }
 
     .scroll-hint {
@@ -280,16 +394,24 @@
     <main class="main-page">
       <h1 class="welcome-relief">Benvenuti</h1>
 
-      <div class="wizard-box" id="wizard-box">
-        <img
-          id="wizard-img"
-          src="wizard-club-sardinia.jpg"
-          alt="Wizard Club Sardinia"
-        />
-        <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
-          Carica <strong>wizard-club-sardinia.jpg</strong> nella stessa cartella di <code>index.html</code> su GitHub.
+      <div class="wizard-stage">
+        <div class="arcane-ring"></div>
+        <div class="arcane-glow"></div>
+        <div class="wizard-box" id="wizard-box">
+          <img
+            id="wizard-img"
+            src="wizard-club-sardinia.jpg"
+            alt="Wizard Club Sardinia"
+          />
+          <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
+            Carica <strong>wizard-club-sardinia.jpg</strong> nella stessa cartella di <code>index.html</code> su GitHub.
+          </div>
         </div>
       </div>
+
+      <button class="replay-anim-btn" id="replay-anim-btn" type="button">
+        Ripeti animazione
+      </button>
 
       <p class="scroll-hint">Scorri verso il basso e premi il pulsante giallo per aprire il menù</p>
 
@@ -320,7 +442,6 @@
         } catch (_) {}
       }
 
-      // Inserisci in "media" il nome file di un'immagine (es. "sud-america.jpg") o di un video (es. "sud-america.mp4")
       const STORE_SECTIONS = {
         BAIDA: [
           {
@@ -402,8 +523,10 @@
 
       let currentSection = "BAIDA";
 
+      const wizardBox = document.getElementById("wizard-box");
       const wizardImg = document.getElementById("wizard-img");
       const wizardFallback = document.getElementById("wizard-fallback");
+      const replayAnimBtn = document.getElementById("replay-anim-btn");
       const openMenuBtn = document.getElementById("open-menu-btn");
       const menuPanel = document.getElementById("menu-panel");
       const sectionTabs = document.getElementById("section-tabs");
@@ -415,6 +538,14 @@
         wizardImg.addEventListener("error", () => {
           wizardImg.style.display = "none";
           wizardFallback.style.display = "block";
+        });
+      }
+
+      if (replayAnimBtn && wizardBox) {
+        replayAnimBtn.addEventListener("click", () => {
+          wizardBox.style.animation = "none";
+          void wizardBox.offsetWidth;
+          wizardBox.style.animation = "introEntrance 0.95s cubic-bezier(0.22, 1, 0.36, 1) both, floatWizard 4.2s ease-in-out 0.95s infinite";
         });
       }
 

@@ -79,12 +79,11 @@
       }
     }
 
-    /* Animazione tipo GIF in loop: chill + sigaretta + fumo */
     .wizard-stage {
       position: relative;
-      width: 248px;
-      height: 254px;
-      margin: 0 auto 18px;
+      width: 242px;
+      height: 242px;
+      margin: 0 auto 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -92,35 +91,28 @@
 
     .arcane-ring {
       position: absolute;
-      top: 6px;
-      left: 13px;
-      width: 222px;
-      height: 222px;
+      inset: 0;
       border-radius: 50%;
-      border: 2px dashed rgba(255, 209, 102, 0.6);
+      border: 2px dashed rgba(255, 209, 102, 0.55);
       box-shadow: 0 0 24px rgba(157, 107, 255, 0.35);
-      animation: spinRing 14s linear infinite;
+      animation: spinRing 16s linear infinite;
       pointer-events: none;
     }
 
     .arcane-glow {
       position: absolute;
-      top: 12px;
-      left: 19px;
-      width: 210px;
-      height: 210px;
+      inset: 8px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 209, 102, 0.24), rgba(157, 107, 255, 0.16), transparent 72%);
-      animation: pulseGlow 3s ease-in-out infinite;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.24), rgba(157, 107, 255, 0.14), transparent 72%);
+      animation: pulseGlow 3.2s ease-in-out infinite;
       pointer-events: none;
     }
 
     .wizard-box {
       position: relative;
       z-index: 2;
-      width: 212px;
-      height: 212px;
-      margin-top: 10px;
+      width: 222px;
+      height: 222px;
       border-radius: 50%;
       padding: 5px;
       background: radial-gradient(circle at 35% 25%, rgba(255, 209, 102, 0.55), rgba(157, 107, 255, 0.25));
@@ -132,7 +124,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: chillLoop 3.8s ease-in-out infinite;
+      animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both, floatWizard 4.2s ease-in-out 1s infinite;
     }
 
     .wizard-box img {
@@ -141,27 +133,35 @@
       object-fit: cover;
       border-radius: 50%;
       display: block;
-      animation: gifPanZoom 5.5s ease-in-out infinite alternate;
+      animation: kenBurnsZoom 6s ease-in-out infinite alternate;
     }
 
-    @keyframes chillLoop {
-      0%, 100% {
-        transform: translateY(0px) rotate(-1.5deg);
-      }
-      50% {
-        transform: translateY(-6px) rotate(1.8deg);
-      }
-    }
-
-    @keyframes gifPanZoom {
+    @keyframes introEntrance {
       0% {
-        transform: scale(1) translateX(0px);
-      }
-      50% {
-        transform: scale(1.06) translateX(-2px);
+        opacity: 0;
+        transform: scale(0.76) rotate(-6deg);
       }
       100% {
-        transform: scale(1.09) translateX(2px);
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes floatWizard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes kenBurnsZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.06);
       }
     }
 
@@ -176,7 +176,7 @@
 
     @keyframes pulseGlow {
       0%, 100% {
-        transform: scale(0.96);
+        transform: scale(0.97);
         opacity: 0.7;
       }
       50% {
@@ -185,155 +185,11 @@
       }
     }
 
-    /* Sigaretta animata nel chill */
-    .chill-joint {
-      position: absolute;
-      z-index: 4;
-      bottom: 34px;
-      right: 26px;
-      display: flex;
-      align-items: center;
-      transform-origin: left center;
-      animation: puffCycle 3.6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .joint-paper {
-      width: 34px;
-      height: 7px;
-      border-radius: 2px 6px 6px 2px;
-      background: linear-gradient(90deg, #f3ead8 0%, #fffdf8 70%, #e5d8be 100%);
-      border: 1px solid rgba(20, 14, 34, 0.55);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
-    }
-
-    .joint-ember {
-      width: 6px;
-      height: 7px;
-      margin-left: -1px;
-      border-radius: 0 4px 4px 0;
-      background: #ff5a1f;
-      box-shadow: 0 0 10px #ff7b00, 0 0 4px #ffd166;
-      animation: emberGlow 1.8s ease-in-out infinite;
-    }
-
-    @keyframes puffCycle {
-      0%, 100% {
-        transform: rotate(-8deg) translate(0px, 0px);
-      }
-      45% {
-        transform: rotate(-16deg) translate(-3px, -2px);
-      }
-      75% {
-        transform: rotate(-4deg) translate(1px, 1px);
-      }
-    }
-
-    @keyframes emberGlow {
-      0%, 100% {
-        filter: brightness(0.95);
-        transform: scale(1);
-      }
-      50% {
-        filter: brightness(1.45);
-        transform: scale(1.18);
-      }
-    }
-
-    /* Fumo che sale in loop */
-    .smoke-group {
-      position: absolute;
-      z-index: 3;
-      bottom: 44px;
-      right: 16px;
-      width: 44px;
-      height: 95px;
-      pointer-events: none;
-    }
-
-    .smoke-puff {
-      position: absolute;
-      bottom: 0;
-      right: 6px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(247, 244, 255, 0.65), rgba(200, 190, 235, 0.12) 70%, transparent);
-      filter: blur(2px);
-      opacity: 0;
-    }
-
-    .smoke-puff.p1 {
-      animation: smokeRise1 3.2s ease-out infinite;
-    }
-
-    .smoke-puff.p2 {
-      right: 12px;
-      animation: smokeRise2 3.2s ease-out 1.1s infinite;
-    }
-
-    .smoke-puff.p3 {
-      right: 2px;
-      animation: smokeRise1 3.2s ease-out 2.1s infinite;
-    }
-
-    @keyframes smokeRise1 {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.5);
-      }
-      25% {
-        opacity: 0.65;
-      }
-      70% {
-        opacity: 0.3;
-        transform: translate(10px, -44px) scale(1.45);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(18px, -74px) scale(1.9);
-      }
-    }
-
-    @keyframes smokeRise2 {
-      0% {
-        opacity: 0;
-        transform: translate(0, 0) scale(0.5);
-      }
-      25% {
-        opacity: 0.55;
-      }
-      70% {
-        opacity: 0.25;
-        transform: translate(-8px, -48px) scale(1.5);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-14px, -78px) scale(2);
-      }
-    }
-
     .wizard-fallback {
       color: var(--muted);
       font-size: 0.78rem;
       padding: 12px;
       line-height: 1.35;
-    }
-
-    .replay-anim-btn {
-      background: transparent;
-      color: var(--cyan);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-bottom: 14px;
-    }
-
-    .replay-anim-btn:active {
-      transform: scale(0.96);
     }
 
     .scroll-hint {
@@ -517,16 +373,9 @@
     <main class="main-page">
       <h1 class="welcome-relief">Benvenuti</h1>
 
-      <div class="wizard-stage" aria-label="Animazione maghetto nel chill con sigaretta">
+      <div class="wizard-stage">
         <div class="arcane-ring"></div>
         <div class="arcane-glow"></div>
-
-        <div class="smoke-group" aria-hidden="true">
-          <span class="smoke-puff p1"></span>
-          <span class="smoke-puff p2"></span>
-          <span class="smoke-puff p3"></span>
-        </div>
-
         <div class="wizard-box" id="wizard-box">
           <img
             id="wizard-img"
@@ -537,16 +386,7 @@
             Controlla il nome del file immagine nella cartella principale su GitHub.
           </div>
         </div>
-
-        <div class="chill-joint" aria-hidden="true">
-          <span class="joint-paper"></span>
-          <span class="joint-ember"></span>
-        </div>
       </div>
-
-      <button class="replay-anim-btn" id="replay-anim-btn" type="button">
-        Riavvia ciclo chill
-      </button>
 
       <p class="scroll-hint">Scorri verso il basso e premi il pulsante giallo per aprire il menù</p>
 
@@ -658,10 +498,8 @@
 
       let currentSection = "BAIDA";
 
-      const wizardBox = document.getElementById("wizard-box");
       const wizardImg = document.getElementById("wizard-img");
       const wizardFallback = document.getElementById("wizard-fallback");
-      const replayAnimBtn = document.getElementById("replay-anim-btn");
       const openMenuBtn = document.getElementById("open-menu-btn");
       const menuPanel = document.getElementById("menu-panel");
       const sectionTabs = document.getElementById("section-tabs");
@@ -673,17 +511,6 @@
         wizardImg.addEventListener("error", () => {
           wizardImg.style.display = "none";
           wizardFallback.style.display = "block";
-        });
-      }
-
-      if (replayAnimBtn && wizardBox) {
-        replayAnimBtn.addEventListener("click", () => {
-          const animatedEls = document.querySelectorAll(".wizard-box, .chill-joint, .joint-ember, .smoke-puff");
-          animatedEls.forEach((el) => {
-            el.style.animation = "none";
-            void el.offsetWidth;
-            el.style.animation = "";
-          });
         });
       }
 

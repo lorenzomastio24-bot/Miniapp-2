@@ -124,6 +124,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       animation: introEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -169,9 +170,10 @@
 
     .wizard-fallback {
       color: var(--muted);
-      font-size: 0.78rem;
-      padding: 12px;
-      line-height: 1.35;
+      font-size: 0.76rem;
+      padding: 14px;
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     .scroll-hint {
@@ -361,15 +363,17 @@
         <div class="wizard-box" id="wizard-box">
           <video
             id="wizard-video"
-            src="video_1.mp4"
             autoplay
             muted
             loop
             playsinline
             preload="auto"
-          ></video>
+          >
+            <source src="kling_20261205_VIDEO_Image1Usa__5248_0.mp4" type="video/mp4" />
+            <source src="video_1.mp4" type="video/mp4" />
+          </video>
           <div id="wizard-fallback" class="wizard-fallback" style="display:none;">
-            Carica <strong>video_1.mp4</strong> nella cartella principale di <code>Miniapp-2</code> su GitHub.
+            Video non caricato. Controlla che il file <strong>.mp4</strong> sia nella cartella principale di <code>Miniapp-2</code> su GitHub e che GitHub Pages sia aggiornato.
           </div>
         </div>
       </div>
@@ -484,6 +488,7 @@
 
       let currentSection = "BAIDA";
 
+      const wizardBox = document.getElementById("wizard-box");
       const wizardVideo = document.getElementById("wizard-video");
       const wizardFallback = document.getElementById("wizard-fallback");
       const openMenuBtn = document.getElementById("open-menu-btn");
@@ -499,12 +504,20 @@
           wizardVideo.play().catch(() => {});
         };
         tryPlay();
-        document.addEventListener("touchstart", tryPlay, { once: true });
+        window.addEventListener("load", tryPlay);
+        document.addEventListener("touchstart", tryPlay, { passive: true });
+        if (wizardBox) {
+          wizardBox.addEventListener("click", tryPlay);
+        }
 
-        if (wizardFallback) {
-          wizardVideo.addEventListener("error", () => {
-            wizardVideo.style.display = "none";
-            wizardFallback.style.display = "block";
+        const sources = Array.from(wizardVideo.querySelectorAll("source"));
+        const lastSource = sources[sources.length - 1];
+        if (lastSource) {
+          lastSource.addEventListener("error", () => {
+            if (wizardVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE || wizardVideo.error) {
+              wizardVideo.style.display = "none";
+              if (wizardFallback) wizardFallback.style.display = "block";
+            }
           });
         }
       }

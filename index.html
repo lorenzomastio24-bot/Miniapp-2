@@ -7,21 +7,20 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg-top: #420b16;
-      --bg-bottom: #140307;
-      --card-top: #52101e;
-      --card-bottom: #26070e;
-      --card-inner: #340a14;
-      --slot-bg: #1e050b;
+      --green-deep: #072617;
+      --green-mid: #0e472b;
+      --green-bright: #176940;
+      --card-top: #103b25;
+      --card-bottom: #081e13;
+      --card-inner: #0d2e1d;
+      --slot-bg: #071910;
       --gold: #ffd166;
-      --gold-bright: #ffe89e;
+      --gold-bright: #fff0a8;
       --gold-deep: #9c660c;
-      --xmas-green: #1f7a4c;
-      --xmas-red: #d92638;
-      --ice: #e0f2fe;
-      --text: #fffaf2;
-      --muted: #f3d5dc;
-      --border: rgba(255, 209, 102, 0.55);
+      --xmas-red: #e63946;
+      --text: #f9fffb;
+      --muted: #cbead8;
+      --border: rgba(255, 224, 130, 0.55);
     }
 
     * {
@@ -37,23 +36,23 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.22), transparent 42%),
-        radial-gradient(circle at 15% 30%, rgba(217, 38, 56, 0.35), transparent 50%),
-        radial-gradient(circle at 85% 75%, rgba(31, 122, 76, 0.28), transparent 48%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+        radial-gradient(circle at 50% 6%, rgba(255, 232, 140, 0.25), transparent 42%),
+        radial-gradient(circle at 15% 25%, rgba(46, 204, 113, 0.25), transparent 48%),
+        radial-gradient(circle at 88% 72%, rgba(230, 57, 70, 0.18), transparent 46%),
+        linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 14px 56px;
+      padding: 24px 14px 64px;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Neve scenografica in primo e secondo piano */
+    /* Neve che scende */
     .snow-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 5;
+      z-index: 6;
       overflow: hidden;
     }
 
@@ -61,22 +60,21 @@
       position: absolute;
       top: -16px;
       border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 30%, rgba(255, 255, 255, 0.2) 100%);
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
+      background: radial-gradient(circle, #ffffff 35%, rgba(255, 255, 255, 0.15) 100%);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
       animation: snowFall linear infinite;
     }
 
-    .snowflake.s1  { left: 5%;  width: 7px; height: 7px; animation-duration: 7.5s; animation-delay: 0s; }
-    .snowflake.s2  { left: 14%; width: 5px; height: 5px; animation-duration: 10s;  animation-delay: -2s; }
-    .snowflake.s3  { left: 23%; width: 8px; height: 8px; animation-duration: 8.5s; animation-delay: -5s; }
-    .snowflake.s4  { left: 33%; width: 4px; height: 4px; animation-duration: 11s;  animation-delay: -1s; }
-    .snowflake.s5  { left: 42%; width: 7px; height: 7px; animation-duration: 8s;   animation-delay: -6s; }
-    .snowflake.s6  { left: 52%; width: 5px; height: 5px; animation-duration: 9.5s; animation-delay: -3s; }
-    .snowflake.s7  { left: 61%; width: 8px; height: 8px; animation-duration: 8.2s; animation-delay: -4s; }
-    .snowflake.s8  { left: 71%; width: 5px; height: 5px; animation-duration: 10.5s; animation-delay: -7s; }
-    .snowflake.s9  { left: 80%; width: 7px; height: 7px; animation-duration: 7.8s; animation-delay: -2.5s; }
-    .snowflake.s10 { left: 89%; width: 6px; height: 6px; animation-duration: 9.2s; animation-delay: -5.5s; }
-    .snowflake.s11 { left: 95%; width: 4px; height: 4px; animation-duration: 11.5s; animation-delay: -8s; }
+    .snowflake.s1  { left: 6%;  width: 7px; height: 7px; animation-duration: 7.5s; animation-delay: 0s; }
+    .snowflake.s2  { left: 15%; width: 5px; height: 5px; animation-duration: 10s;  animation-delay: -2s; }
+    .snowflake.s3  { left: 24%; width: 8px; height: 8px; animation-duration: 8.5s; animation-delay: -5s; }
+    .snowflake.s4  { left: 34%; width: 4px; height: 4px; animation-duration: 11s;  animation-delay: -1s; }
+    .snowflake.s5  { left: 43%; width: 7px; height: 7px; animation-duration: 8s;   animation-delay: -6s; }
+    .snowflake.s6  { left: 53%; width: 5px; height: 5px; animation-duration: 9.5s; animation-delay: -3s; }
+    .snowflake.s7  { left: 62%; width: 8px; height: 8px; animation-duration: 8.2s; animation-delay: -4s; }
+    .snowflake.s8  { left: 72%; width: 5px; height: 5px; animation-duration: 10.5s; animation-delay: -7s; }
+    .snowflake.s9  { left: 81%; width: 7px; height: 7px; animation-duration: 7.8s; animation-delay: -2.5s; }
+    .snowflake.s10 { left: 90%; width: 6px; height: 6px; animation-duration: 9.2s; animation-delay: -5.5s; }
 
     @keyframes snowFall {
       0% {
@@ -90,9 +88,193 @@
         opacity: 0.85;
       }
       100% {
-        transform: translate3d(22px, 105vh, 0);
+        transform: translate3d(20px, 105vh, 0);
         opacity: 0;
       }
+    }
+
+    /* Babbo Natale con slitta e renne che vola sullo sfondo */
+    .santa-sky {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .sleigh-rig {
+      position: absolute;
+      top: 4px;
+      left: -250px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+      animation: flySanta 18s linear infinite;
+    }
+
+    .reindeer-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      animation: reindeerGallop 0.9s ease-in-out infinite alternate;
+    }
+
+    .reindeer {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .reindeer-lead {
+      position: relative;
+    }
+
+    .reindeer-lead::after {
+      content: "";
+      position: absolute;
+      right: 1px;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff3b30;
+      box-shadow: 0 0 8px #ff3b30, 0 0 14px #ff6b6b;
+    }
+
+    .rein-line {
+      width: 14px;
+      height: 1.5px;
+      background: rgba(255, 224, 130, 0.75);
+    }
+
+    .sleigh-santa {
+      font-size: 1.55rem;
+      line-height: 1;
+      transform: scaleX(-1);
+    }
+
+    @keyframes flySanta {
+      0% {
+        transform: translate3d(0, 4px, 0);
+        opacity: 0;
+      }
+      8% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(62vw, -4px, 0);
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(135vw, 6px, 0);
+        opacity: 0;
+      }
+    }
+
+    @keyframes reindeerGallop {
+      0% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+      100% {
+        transform: translateY(-3px) rotate(2deg);
+      }
+    }
+
+    /* Albero di Natale illuminato in basso a destra */
+    .xmas-tree-corner {
+      position: fixed;
+      right: 10px;
+      bottom: 8px;
+      width: 78px;
+      height: 102px;
+      pointer-events: none;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65));
+    }
+
+    .tree-star {
+      font-size: 1.15rem;
+      line-height: 1;
+      margin-bottom: -4px;
+      z-index: 3;
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px #ffd166, 0 0 22px #ffae00;
+      animation: starPulse 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      0% { transform: scale(0.92) rotate(-6deg); }
+      100% { transform: scale(1.15) rotate(6deg); }
+    }
+
+    .tree-tier {
+      position: relative;
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid #15803d;
+    }
+
+    .tree-tier.t1 {
+      border-left-width: 20px;
+      border-right-width: 20px;
+      border-bottom-width: 24px;
+      border-bottom-color: #16a34a;
+      z-index: 2;
+    }
+
+    .tree-tier.t2 {
+      border-left-width: 30px;
+      border-right-width: 30px;
+      border-bottom-width: 30px;
+      border-bottom-color: #15803d;
+      margin-top: -10px;
+      z-index: 1;
+    }
+
+    .tree-tier.t3 {
+      border-left-width: 40px;
+      border-right-width: 40px;
+      border-bottom-width: 34px;
+      border-bottom-color: #166534;
+      margin-top: -12px;
+    }
+
+    .tree-light {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      animation: treeBlink 1.3s ease-in-out infinite alternate;
+    }
+
+    .tree-light.l1 { top: 12px; left: -5px; background: #ff5964; box-shadow: 0 0 8px #ff5964; }
+    .tree-light.l2 { top: 18px; left: 5px;  background: #ffe066; box-shadow: 0 0 8px #ffe066; animation-delay: 0.4s; }
+    .tree-light.l3 { top: 16px; left: -14px; background: #70d6ff; box-shadow: 0 0 8px #70d6ff; animation-delay: 0.8s; }
+    .tree-light.l4 { top: 21px; left: 12px; background: #ff9f1c; box-shadow: 0 0 8px #ff9f1c; animation-delay: 0.2s; }
+    .tree-light.l5 { top: 20px; left: -22px; background: #ffe066; box-shadow: 0 0 8px #ffe066; animation-delay: 0.6s; }
+    .tree-light.l6 { top: 23px; left: 18px; background: #ff5964; box-shadow: 0 0 8px #ff5964; animation-delay: 1s; }
+
+    .tree-trunk {
+      width: 14px;
+      height: 10px;
+      background: #5c2d16;
+      border-radius: 0 0 3px 3px;
+    }
+
+    @keyframes treeBlink {
+      0% { opacity: 0.45; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.25); }
     }
 
     .container {
@@ -105,15 +287,15 @@
     .main-page {
       position: relative;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 232, 158, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 0%, rgba(255, 240, 168, 0.16), transparent 55%),
         linear-gradient(180deg, var(--card-top) 0%, var(--card-bottom) 100%);
       border: 1.5px solid var(--border);
       border-radius: 26px;
-      padding: 28px 16px 28px;
+      padding: 28px 16px 32px;
       box-shadow:
         0 18px 42px rgba(0, 0, 0, 0.72),
-        0 0 34px rgba(217, 38, 56, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        0 0 34px rgba(34, 197, 94, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
       text-align: center;
       overflow: hidden;
     }
@@ -131,40 +313,40 @@
       width: 9px;
       height: 12px;
       border-radius: 50% 50% 55% 55%;
-      animation: twinkle 1.8s ease-in-out infinite alternate;
+      animation: twinkle 1.6s ease-in-out infinite alternate;
     }
 
     .bulb.gold {
       background: #ffe07d;
-      box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(255, 209, 102, 0.7);
+      box-shadow: 0 0 10px #ffd166, 0 0 18px rgba(255, 209, 102, 0.8);
     }
 
     .bulb.red {
       background: #ff5c6c;
-      box-shadow: 0 0 10px #ff3b4e, 0 0 18px rgba(255, 59, 78, 0.7);
-      animation-delay: 0.5s;
+      box-shadow: 0 0 10px #ff3b4e, 0 0 18px rgba(255, 59, 78, 0.8);
+      animation-delay: 0.45s;
     }
 
-    .bulb.green {
-      background: #4ade80;
-      box-shadow: 0 0 10px #22c55e, 0 0 18px rgba(34, 197, 94, 0.7);
-      animation-delay: 1s;
+    .bulb.blue {
+      background: #7dd3fc;
+      box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.8);
+      animation-delay: 0.9s;
     }
 
-    .bulb.ice {
-      background: #bae6fd;
-      box-shadow: 0 0 10px #7dd3fc, 0 0 18px rgba(125, 211, 252, 0.7);
-      animation-delay: 1.4s;
+    .bulb.amber {
+      background: #fdba74;
+      box-shadow: 0 0 10px #fb923c, 0 0 18px rgba(251, 146, 60, 0.8);
+      animation-delay: 1.3s;
     }
 
     @keyframes twinkle {
       0% {
-        opacity: 0.55;
-        transform: scale(0.92);
+        opacity: 0.5;
+        transform: scale(0.9);
       }
       100% {
         opacity: 1;
-        transform: scale(1.12);
+        transform: scale(1.15);
       }
     }
 
@@ -177,8 +359,8 @@
       margin-bottom: 18px;
       text-shadow:
         0 2px 0 var(--gold-deep),
-        0 5px 0 #590d19,
-        0 10px 26px rgba(255, 209, 102, 0.5);
+        0 5px 0 #072617,
+        0 10px 26px rgba(255, 209, 102, 0.52);
       animation: welcomePop 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -207,10 +389,10 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      border: 2.5px dashed rgba(255, 232, 158, 0.8);
+      border: 2.5px dashed rgba(255, 240, 168, 0.85);
       box-shadow:
         0 0 26px rgba(255, 209, 102, 0.45),
-        inset 0 0 16px rgba(255, 255, 255, 0.25);
+        inset 0 0 16px rgba(74, 222, 128, 0.25);
       animation: spinRing 16s linear infinite;
       pointer-events: none;
     }
@@ -219,7 +401,7 @@
       position: absolute;
       inset: 6px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 232, 158, 0.35), rgba(217, 38, 56, 0.22), transparent 72%);
+      background: radial-gradient(circle, rgba(255, 240, 168, 0.32), rgba(34, 197, 94, 0.2), transparent 72%);
       animation: pulseGlow 3.2s ease-in-out infinite;
       pointer-events: none;
     }
@@ -231,10 +413,10 @@
       height: 228px;
       border-radius: 50%;
       padding: 5px;
-      background: linear-gradient(145deg, #ffe89e, #d92638 52%, #1f7a4c);
+      background: linear-gradient(145deg, #fff0a8, #16a34a 52%, #e63946);
       border: 2px solid var(--gold-bright);
       box-shadow:
-        0 0 34px rgba(255, 209, 102, 0.4),
+        0 0 34px rgba(255, 209, 102, 0.38),
         inset 0 0 18px rgba(0, 0, 0, 0.65);
       overflow: hidden;
       display: flex;
@@ -305,7 +487,7 @@
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 14px;
       background: linear-gradient(180deg, #ffea9f 0%, #f0a824 100%);
-      color: #24070d;
+      color: #072617;
       font-size: 1.06rem;
       font-weight: 900;
       letter-spacing: 0.3px;
@@ -327,7 +509,7 @@
       display: none;
       margin-top: 20px;
       text-align: left;
-      background: rgba(26, 5, 10, 0.92);
+      background: rgba(6, 28, 17, 0.94);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -348,7 +530,7 @@
     .sec-tab {
       padding: 10px 6px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 209, 102, 0.32);
+      border: 1px solid rgba(255, 224, 130, 0.32);
       background: var(--card-inner);
       color: var(--muted);
       font-size: 0.9rem;
@@ -359,10 +541,10 @@
     }
 
     .sec-tab.active {
-      background: linear-gradient(180deg, #1f7a4c 0%, #145333 100%);
+      background: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
       border-color: var(--gold-bright);
       color: var(--gold-bright);
-      box-shadow: 0 4px 12px rgba(31, 122, 76, 0.45);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.45);
     }
 
     .section-heading {
@@ -390,8 +572,8 @@
     }
 
     .product-card {
-      background: linear-gradient(180deg, #3c0c17 0%, #27070e 100%);
-      border: 1px solid rgba(255, 209, 102, 0.34);
+      background: linear-gradient(180deg, #13422b 0%, #0b291a 100%);
+      border: 1px solid rgba(255, 224, 130, 0.34);
       border-radius: 16px;
       overflow: hidden;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
@@ -402,7 +584,7 @@
       min-height: 175px;
       max-height: 250px;
       background: var(--slot-bg);
-      border-bottom: 1px solid rgba(255, 209, 102, 0.24);
+      border-bottom: 1px solid rgba(255, 224, 130, 0.24);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -458,7 +640,7 @@
       border: none;
       border-radius: 10px;
       background: linear-gradient(180deg, #ffe699, #e59f1c);
-      color: #24070d;
+      color: #072617;
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
@@ -472,6 +654,19 @@
   </style>
 </head>
 <body>
+  <div class="santa-sky" aria-hidden="true">
+    <div class="sleigh-rig">
+      <div class="reindeer-group">
+        <span class="reindeer reindeer-lead">🦌</span>
+        <span class="rein-line"></span>
+        <span class="reindeer">🦌</span>
+        <span class="rein-line"></span>
+        <span class="reindeer">🦌</span>
+      </div>
+      <span class="sleigh-santa">🛷🎅</span>
+    </div>
+  </div>
+
   <div class="snow-layer" aria-hidden="true">
     <span class="snowflake s1"></span>
     <span class="snowflake s2"></span>
@@ -483,7 +678,23 @@
     <span class="snowflake s8"></span>
     <span class="snowflake s9"></span>
     <span class="snowflake s10"></span>
-    <span class="snowflake s11"></span>
+  </div>
+
+  <div class="xmas-tree-corner" aria-hidden="true">
+    <span class="tree-star">★</span>
+    <div class="tree-tier t1">
+      <span class="tree-light l1"></span>
+      <span class="tree-light l2"></span>
+    </div>
+    <div class="tree-tier t2">
+      <span class="tree-light l3"></span>
+      <span class="tree-light l4"></span>
+    </div>
+    <div class="tree-tier t3">
+      <span class="tree-light l5"></span>
+      <span class="tree-light l6"></span>
+    </div>
+    <div class="tree-trunk"></div>
   </div>
 
   <div class="container">
@@ -491,12 +702,12 @@
       <div class="xmas-lights" aria-hidden="true">
         <span class="bulb red"></span>
         <span class="bulb gold"></span>
-        <span class="bulb green"></span>
-        <span class="bulb ice"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb amber"></span>
         <span class="bulb red"></span>
         <span class="bulb gold"></span>
-        <span class="bulb green"></span>
-        <span class="bulb ice"></span>
+        <span class="bulb blue"></span>
+        <span class="bulb amber"></span>
         <span class="bulb red"></span>
         <span class="bulb gold"></span>
       </div>

@@ -756,6 +756,8 @@
 
   <script>
     (function () {
+      const TELEGRAM_CHAT_USERNAME = "Laretzu9";
+
       const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       if (tg) {
         try {
@@ -990,16 +992,14 @@
 
           const selectBtn = body.querySelector(".select-btn");
           selectBtn.addEventListener("click", () => {
-            const payload = {
-              sezione: currentSection,
-              scheda: item.title,
-              descrizione: item.desc
-            };
+            const cleanUser = TELEGRAM_CHAT_USERNAME.replace(/^@/, "").trim();
+            const testoRichiesta = `Ciao! Vorrei chiedere il prezzo in privato per: ${currentSection} - ${item.title} (${item.desc})`;
+            const tgUrl = `https://t.me/${encodeURIComponent(cleanUser)}?text=${encodeURIComponent(testoRichiesta)}`;
 
-            if (tg && typeof tg.sendData === "function" && tg.initData) {
-              tg.sendData(JSON.stringify(payload));
+            if (tg && typeof tg.openTelegramLink === "function") {
+              tg.openTelegramLink(tgUrl);
             } else {
-              alert(`${currentSection} — ${item.title}: ${item.desc}`);
+              window.open(tgUrl, "_blank", "noopener,noreferrer");
             }
           });
 

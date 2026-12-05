@@ -37,7 +37,7 @@
       background: linear-gradient(180deg, var(--green-mid) 0%, var(--green-deep) 100%);
       color: var(--text);
       min-height: 175vh;
-      padding: 24px 14px 240px;
+      padding: 24px 14px 140px;
       position: relative;
       overflow-x: hidden;
       overflow-y: auto;
@@ -215,7 +215,7 @@
       position: relative;
       z-index: 2;
       max-width: 480px;
-      margin: 0 auto 420px;
+      margin: 0 auto 220px;
     }
 
     .main-page {
@@ -592,6 +592,52 @@
       transform: translateY(2px);
       box-shadow: 0 1px 0 #8a5306;
     }
+
+    /* Bio / descrizione in fondo alla pagina dopo lo scorrimento */
+    .footer-bio {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(16, 59, 37, 0.78) 0%, rgba(8, 30, 19, 0.86) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .footer-bio-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .footer-bio h3 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .footer-bio p {
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .footer-bio-note {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: #86efac;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -697,6 +743,16 @@
       </section>
     </main>
   </div>
+
+  <footer class="footer-bio" aria-label="Descrizione">
+    <span class="footer-bio-tag">Edizione delle Feste</span>
+    <h3>Wizard Club Sardinia</h3>
+    <p>
+      Selezione curata tra le sezioni BAIDA, WID e ASH con aggiornamenti dedicati per le feste.
+      Usa il menù qui sopra per esplorare le schede disponibili e richiedere informazioni.
+    </p>
+    <p class="footer-bio-note">Prezzo in privato · Contatto diretto tramite il pulsante nella scheda</p>
+  </footer>
 
   <script>
     (function () {
